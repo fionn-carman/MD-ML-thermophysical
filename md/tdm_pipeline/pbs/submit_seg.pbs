@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N tdm_seg
+#PBS -j oe
+# One 2 ns production segment for each of N replicas (PBS array). All heavy per-step dumps,
+# checkpoint + final restarts go to EPHEMERAL scratch (regenerable) so the shared project
+# allocation never fills. SEG=1 is a fresh reseed+warmup from equilibrated.restart; SEG>=2
+# continues from the previous segment's final restart (same Ephemeral run dir, no staging).
+# Env in: PIPE_ROOT, SYSTEM_DIR, MOL, SEG.  Array size (-J) and -l set by submit_pipeline.sh.
+cd "$PBS_O_WORKDIR"
+source "$PIPE_ROOT/config.sh"
+module load "$MODULE_LAMMPS"
+: "${SYSTEM_DIR:?}"; : "${MOL:?}"; : "${SEG:?}"
+idx="$PBS_ARRAY_INDEX"
+DUMP_DIR="$EPH_BASE/$MOL/T${T}K/run_${idx}"
+mkdir -p "$DUMP_DIR"
+cd "$DUMP_DIR" || exit 1
+
+if [ "$SEG" -eq 1 ]; then
+  mpirun -np "$NCPUS_SEG" lmp \
+    -var system_dir "$SYSTEM_DIR" -var run_id "$idx" -var T "$T" -var seg 1 \
+    -var warmup_steps "$WARMUP_STEPS" -var prod_steps "$PROD_STEPS_PER_SEG" \
+    -var dump_every "$DUMP_EVERY_FS" -var dump_dir "$DUMP_DIR" \
+    -in "$PIPE_ROOT/lammps/tdm.in"
+else
+  PREV=$(( SEG - 1 ))
+  PREVR="prod_T${T}K_run${idx}_seg${PREV}_final.restart"
+  [ -f "$DUMP_DIR/$PREVR" ] || { echo "ERROR: previous restart $DUMP_DIR/$PREVR missing"; exit 1; }
+  mpirun -np "$NCPUS_SEG" lmp \
+    -var system_dir "$SYSTEM_DIR" -var run_id "$idx" -var T "$T" -var seg "$SEG" -var prev_seg "$PREV" \
+    -var prod_steps "$PROD_STEPS_PER_SEG" -var dump_every "$DUMP_EVERY_FS" -var dump_dir "$DUMP_DIR" \
+    -in "$PIPE_ROOT/lammps/tdm_continue.in"
+fi

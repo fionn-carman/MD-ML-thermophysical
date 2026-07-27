@@ -1,0 +1,9 @@
+xgboost_descriptors viscosity_40c
+xgboost_descriptors density_40c
+xgboost_descriptors thermal_conductivity_40c
+chemberta_embeddings viscosity_40c
+chemberta_embeddings density_40c
+chemberta_embeddings thermal_conductivity_40c
+svm_embeddings viscosity_40c
+svm_embeddings density_40c
+svm_embeddings thermal_conductivity_40c

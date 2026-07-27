@@ -1,0 +1,17 @@
+=== thermo-ml: xgboost_fingerprints ===
+Job ID: 3081346.pbs-7
+Node: cx3-12-17
+Start: Wed 24 Jun 13:33:39 BST 2026
+
+
+End: Wed 24 Jun 18:37:15 BST 2026
+=== Done ===
+
+====================================
+CPU Time used: 05:00:28
+CPU Percent: 99%
+Memory usage: 1125952kb
+Approx Power usage: 0.06
+Walltime usage: 05:03:50
+
+====================================

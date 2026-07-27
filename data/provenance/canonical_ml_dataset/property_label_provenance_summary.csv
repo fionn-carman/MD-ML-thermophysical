@@ -1,0 +1,39 @@
+property,temperature,provenance_class,retained_source_method,rows,labels_available,fraction_of_available_labels
+density,100C,correlation_or_interpolation,VDNSExpansion,761,761,0.9908854166666666
+density,100C,method_not_recovered,,3,3,0.00390625
+density,100C,reference_property_model,REFPROP,4,4,0.005208333333333333
+density,100C,unavailable,VDNSExpansion,19,0,0.0
+density,100C,unavailable,,327,0,0.0
+density,40C,correlation_or_interpolation,VDNSExpansion,762,762,0.9908972691807543
+density,40C,method_not_recovered,,3,3,0.0039011703511053317
+density,40C,reference_property_model,REFPROP,4,4,0.005201560468140442
+density,40C,unavailable,VDNSExpansion,18,0,0.0
+density,40C,unavailable,,327,0,0.0
+thermal_conductivity,100C,correlation_or_interpolation,TransportPolynomial,769,769,0.9796178343949045
+thermal_conductivity,100C,method_not_recovered,,11,11,0.014012738853503185
+thermal_conductivity,100C,reference_property_model,REFPROP,5,5,0.006369426751592357
+thermal_conductivity,100C,unavailable,TransportPolynomial,4,0,0.0
+thermal_conductivity,100C,unavailable,,325,0,0.0
+thermal_conductivity,40C,correlation_or_interpolation,TransportPolynomial,768,768,0.9795918367346939
+thermal_conductivity,40C,method_not_recovered,,11,11,0.01403061224489796
+thermal_conductivity,40C,reference_property_model,REFPROP,5,5,0.006377551020408163
+thermal_conductivity,40C,unavailable,TransportPolynomial,5,0,0.0
+thermal_conductivity,40C,unavailable,,325,0,0.0
+viscosity,100C,correlation_or_interpolation,PPDS 9,203,203,0.1900749063670412
+viscosity,100C,correlation_or_interpolation,ViscosityL,135,135,0.12640449438202248
+viscosity,100C,explicitly_experimental,Experimental,728,728,0.6816479400749064
+viscosity,100C,method_not_recovered,,1,1,0.0009363295880149813
+viscosity,100C,reference_property_model,REFPROP,1,1,0.0009363295880149813
+viscosity,100C,unavailable,Experimental,21,0,0.0
+viscosity,100C,unavailable,PPDS 9,9,0,0.0
+viscosity,100C,unavailable,REFPROP,1,0,0.0
+viscosity,100C,unavailable,ViscosityL,15,0,0.0
+viscosity,40C,correlation_or_interpolation,PPDS 9,202,202,0.18896164639850327
+viscosity,40C,correlation_or_interpolation,ViscosityL,137,137,0.12815715622076707
+viscosity,40C,explicitly_experimental,Experimental,728,728,0.6810102899906455
+viscosity,40C,method_not_recovered,,1,1,0.0009354536950420954
+viscosity,40C,reference_property_model,REFPROP,1,1,0.0009354536950420954
+viscosity,40C,unavailable,Experimental,21,0,0.0
+viscosity,40C,unavailable,PPDS 9,10,0,0.0
+viscosity,40C,unavailable,REFPROP,1,0,0.0
+viscosity,40C,unavailable,ViscosityL,13,0,0.0

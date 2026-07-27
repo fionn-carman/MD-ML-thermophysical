@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N tdm_collect
+#PBS -j oe
+# Bundle every molecule's small results/<mol>/ package into one downloadable tarball.
+# Env in: PIPE_ROOT.
+cd "$PBS_O_WORKDIR"
+source "$PIPE_ROOT/config.sh"
+STAMP=$(date +%Y%m%d_%H%M)
+TAR="$PIPE_ROOT/tdm_results_T${T}K_${STAMP}.tar.gz"
+cd "$RESULTS_DIR" || { echo "no results dir"; exit 1; }
+dirs=$(ls -d */T${T}K 2>/dev/null)
+[ -z "$dirs" ] && { echo "no results for T${T}K under $RESULTS_DIR"; exit 1; }
+tar czf "$TAR" $dirs && echo "wrote $TAR" && ls -lh "$TAR" && echo "contents:" && tar tzf "$TAR" | head -40

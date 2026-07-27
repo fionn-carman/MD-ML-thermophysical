@@ -1,0 +1,32 @@
+{
+  "molecules": 1114,
+  "folds": {
+    "0": {
+      "train": 757,
+      "test": 223,
+      "validation": 134
+    },
+    "1": {
+      "train": 757,
+      "test": 223,
+      "validation": 134
+    },
+    "2": {
+      "train": 757,
+      "test": 223,
+      "validation": 134
+    },
+    "3": {
+      "train": 757,
+      "test": 223,
+      "validation": 134
+    },
+    "4": {
+      "train": 758,
+      "test": 222,
+      "validation": 134
+    }
+  },
+  "seed": 20260624,
+  "validation_fraction_of_non_test": 0.15
+}

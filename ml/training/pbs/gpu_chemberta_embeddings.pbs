@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N thermo_chemberta_embeddings
+#PBS -l walltime=72:00:00
+#PBS -l select=1:ncpus=4:mem=48gb:ngpus=1:gpu_type=L40S
+#PBS -j oe
+#PBS -o /rds/general/user/fc4018/home/projects/thermo-ml/logs/chemberta_embeddings.log
+
+PROJ=/rds/general/user/fc4018/home/projects/thermo-ml
+
+eval "$(~/miniforge3/bin/conda shell.bash hook)"
+conda activate mol-rl
+
+export HF_HOME="$PROJ/hf_cache"
+export HF_HUB_OFFLINE=1
+export TRIALS=25
+export OUTPUT="$PROJ/results/table_s5"
+mkdir -p "$PROJ/logs"
+cd "$PROJ"
+
+echo "=== thermo-ml: chemberta_embeddings (GPU) ==="
+echo "Job ID: ${PBS_JOBID}"
+echo "Node: $(hostname)"
+echo "GPU: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null || echo 'n/a')"
+echo "Start: $(date)"
+echo ""
+
+bash training/train_chemberta_embeddings.sh
+
+echo ""
+echo "End: $(date)"
+echo "=== Done ==="

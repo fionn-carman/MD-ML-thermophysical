@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -N thermo_lc_merge
+#PBS -l walltime=01:00:00
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -j oe
+#PBS -o /rds/general/user/fc4018/home/projects/thermo-ml/logs/learning_curves_merge.log
+
+# Submit with a dependency so it only runs after the whole array completes:
+#   qsub -W depend=afterok:<ARRAY_JOB_ID> training/pbs/cpu_learning_curves_merge.pbs
+# (submit_learning_curves.sh wires this dependency up automatically.)
+
+PROJ=/rds/general/user/fc4018/home/projects/thermo-ml
+
+eval "$(~/miniforge3/bin/conda shell.bash hook)"
+conda activate mol-rl
+
+export KMP_DUPLICATE_LIB_OK=TRUE
+export PYTHONPATH="$PROJ/src${PYTHONPATH:+:$PYTHONPATH}"
+cd "$PROJ"
+
+echo "=== merging learning-curve task bundles ==="
+echo "Start: $(date)"
+
+python -m thermo_ml_benchmark.aggregate_learning_curves \
+  --input "$PROJ/results/learning_curves" \
+  --output "$PROJ/deliverables/learning_curves" \
+  --targets viscosity_40c density_40c thermal_conductivity_40c
+
+echo "End: $(date)"
+echo "=== Merge done -> deliverables/learning_curves ==="

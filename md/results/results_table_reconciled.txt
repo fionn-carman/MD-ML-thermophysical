@@ -1,0 +1,9 @@
+molecule                        T   L        eta_MD  eta_exp        kappa_MD kappa_exp  rho_MD rho_exp
+squalane                       40  8n    14.41±1.06    15.06    0.2405±0.0065     0.123   0.804   0.796
+squalane                      100  8n     2.91±0.25     3.12    0.2146±0.0068     0.115   0.755   0.756
+decyl_stearate                 40  8n     6.87±0.63    12.95    0.2507±0.0071     0.160   0.834   0.863
+decyl_stearate                100  8n     2.14±0.16     3.76    0.2373±0.0087     0.154   0.785   0.832
+hexyl_diphenylheptane          40  8n    11.51±0.98    17.22    0.1857±0.0087     0.167   0.902   0.904
+hexyl_diphenylheptane         100  8n     2.66±0.16     3.21    0.1745±0.0061     0.158   0.857   0.870
+trioxanonadecane               40  8n     2.98±0.13     6.40    0.2107±0.0060     0.195   0.853   0.859
+trioxanonadecane              100  8n     1.04±0.06     2.40    0.1916±0.0093     0.183   0.794   0.820
