@@ -237,9 +237,12 @@ def fig_structures():
     for key, disp, smi, src, grp, e40, e100 in MOLS:
         m = Chem.MolFromSmiles(smi); AllChem.Compute2DCoords(m)
         mols.append(m); legs.append(disp)
-    sub = (900, 620)
+    sub = (1100, 560)
     d = rdMolDraw2D.MolDraw2DCairo(4 * sub[0], 2 * sub[1], sub[0], sub[1])
-    o = d.drawOptions(); o.legendFontSize = 30; o.bondLineWidth = 3; o.padding = 0.12
+    o = d.drawOptions()
+    o.legendFontSize = 52; o.bondLineWidth = 5; o.padding = 0.03
+    o.legendFraction = 0.14; o.fixedBondLength = -1
+    o.drawMolsSameScale = False  # let each molecule fill its own panel
     d.DrawMolecules(mols, legends=legs); d.FinishDrawing()
     p = os.path.join(OUT, "Benchmark_8mol.png"); open(p, "wb").write(d.GetDrawingText())
     print("wrote", p)
