@@ -49,37 +49,47 @@ def kap_death(acfs, V, T, dt):
     return float(per.mean()), float(per.std(ddof=1))
 
 
-def kap_curve(key, src):
-    """[(L, kap, kap_err)] at 40 C."""
+def kap_curve(key, src, T="313.15"):
+    """[(L, kap, kap_err)] at temperature T."""
     if src == "orig":
-        z = np.load(os.path.join(ORIG, f"acf_{key}_T313.15.npz"))
-        V = json.load(open(os.path.join(ORIG, f"tdm_{key}_T313.15.json")))["mean_volume_A3"]
+        z = np.load(os.path.join(ORIG, f"acf_{key}_T{T}.npz"))
+        V = json.load(open(os.path.join(ORIG, f"tdm_{key}_T{T}.json")))["mean_volume_A3"]
         dt = float(z["dt_fs"])
         Ls = sorted(int(k.split("L")[1]) for k in z.files if k.startswith("flux_acf_L"))
-        return [(L, *kap_death(z[f"flux_acf_L{L}"], V, 313.15, dt)) for L in Ls]
-    z = np.load(os.path.join(PIPE, "results", key, "T313.15K", "acf_heatflux.npz"))
+        return [(L, *kap_death(z[f"flux_acf_L{L}"], V, float(T), dt)) for L in Ls]
+    z = np.load(os.path.join(PIPE, "results", key, f"T{T}K", "acf_heatflux.npz"))
     Ls = sorted([k for k in z.files if k.startswith("L")], key=lambda x: int(x[1:]))
     return [(int(L[1:]), *kappa_read(z, L)[:2]) for L in Ls]
 
 
 def main():
+    """kappa vs trajectory length, 2x4 grid, (a)-(h): 40 C blue, 100 C red, dashed
+    experimental lines in matching colors; new molecules have 40 C MD only."""
+    C40, C100 = "#0072B2", "#D55E00"
     fig, axs = plt.subplots(2, 4, figsize=(16, 7)); axs = axs.ravel()
-    for ax, (key, disp, smi, src, grp, exp40, exp100) in zip(axs, MOLS):
-        cc = kap_curve(key, src)
-        L = [c[0] for c in cc]; y = [c[1] for c in cc]; e = [c[2] for c in cc]
-        col = "C0" if src == "orig" else "C2"
-        ax.errorbar(L, y, yerr=e, fmt="o-", color=col, lw=1.8, ms=6, capsize=3, zorder=5,
-                    label="MD $\\kappa$ (orig.)" if src == "orig" else "MD $\\kappa$ (new)")
+    for i, (ax, (key, disp, smi, src, grp, exp40, exp100)) in enumerate(zip(axs, MOLS)):
+        cc = kap_curve(key, src, "313.15")
+        ax.errorbar([c[0] for c in cc], [c[1] for c in cc], yerr=[c[2] for c in cc],
+                    fmt="o-", color=C40, lw=1.8, ms=6, capsize=3, zorder=5, label="MD 40 °C")
+        if src == "orig":
+            cc = kap_curve(key, src, "373.15")
+            ax.errorbar([c[0] for c in cc], [c[1] for c in cc], yerr=[c[2] for c in cc],
+                        fmt="o-", color=C100, lw=1.8, ms=6, capsize=3, zorder=5, label="MD 100 °C")
         if exp40[1] is not None:
-            ax.axhline(exp40[1], color="C3", ls="--", lw=1.3, alpha=.8, label=f"exp {exp40[1]:.3f}")
+            ax.axhline(exp40[1], color=C40, ls="--", lw=1.3, alpha=.75, label="exp 40 °C")
+        if exp100[1] is not None:
+            ax.axhline(exp100[1], color=C100, ls="--", lw=1.3, alpha=.75, label="exp 100 °C")
         ax.set_title(disp, fontsize=9.5)
+        ax.text(0.02, 0.98, f"({'abcdefgh'[i]})", transform=ax.transAxes, fontsize=12,
+                fontweight="bold", va="top")
         ax.set_xlabel("trajectory length (ns)")
         ax.set_ylabel("$\\kappa$ (W m$^{-1}$K$^{-1}$)")
         ax.set_xticks(range(1, 9))
         ax.grid(alpha=.25)
-        ax.legend(fontsize=8, loc="lower right")
-    fig.suptitle("Green–Kubo thermal conductivity convergence vs trajectory length — 40 °C, 10 replicas", fontsize=12)
-    fig.tight_layout(rect=[0, 0, 1, 0.97])
+    handles, labels = axs[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=4, fontsize=10.5, frameon=False,
+               bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
     p = os.path.join(OUT, "fig_kappa_convergence_8mol.png")
     fig.savefig(p, dpi=160); plt.close(fig)
     print("wrote", p)

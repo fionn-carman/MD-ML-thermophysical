@@ -174,17 +174,17 @@ def fit_eta(t_ps, mean):
     A, al, t1, t2 = popt
     return A * (al * t1 + (1 - al) * t2)
 
-def eta_runs(key, src):
+def eta_runs(key, src, T="313.15"):
     out = {}
     if src == "orig":
-        z = np.load(os.path.join(ORIG, f"acf_{key}_T313.15.npz"))
+        z = np.load(os.path.join(ORIG, f"acf_{key}_T{T}.npz"))
         for k in z.files:
             if k.startswith("eta_run_L"):
                 L = int(k.split("L")[1]); dt = float(z[f"run_dt_L{L}"])
                 er = z[k].astype(np.float64)
                 out[L] = (np.arange(er.shape[1]) * dt / 1000., er)
     else:
-        z = np.load(os.path.join(PIPE, "results", key, "T313.15K", "acf_stress.npz"))
+        z = np.load(os.path.join(PIPE, "results", key, f"T{T}K", "acf_stress.npz"))
         pref = z["prefactor_visc"]; lag = float(z["lag_fs"])
         for k in z.files:
             if k.startswith("L"):
@@ -193,8 +193,8 @@ def eta_runs(key, src):
                 out[L] = (np.arange(C.shape[1]) * lag / 1000., er)
     return out
 
-def conv_curve(key, src):
-    runs = eta_runs(key, src)
+def conv_curve(key, src, T="313.15"):
+    runs = eta_runs(key, src, T)
     vals = []
     for L in sorted(runs):
         t, er = runs[L]
@@ -206,23 +206,35 @@ def conv_curve(key, src):
         vals.append((L, fit_eta(t[:cut + 1], mean[:cut + 1])))
     return vals
 
+C40, C100 = "#0072B2", "#D55E00"  # 40 C blue, 100 C red
+
 def fig_convergence():
+    """eta_inf vs trajectory length, 2x4 grid, (a)-(h): 40 C blue, 100 C red,
+    dashed experimental lines in matching colors (both T always shown; the new
+    molecules have 40 C MD only until the 100 C runs finish)."""
     fig, axs = plt.subplots(2, 4, figsize=(16, 7)); axs = axs.ravel()
-    for ax, (key, disp, smi, src, grp, exp40, exp100) in zip(axs, MOLS):
-        cc = conv_curve(key, src)
-        L = [c[0] for c in cc]; y = [c[1] for c in cc]
-        col = "C0" if src == "orig" else "C2"
-        ax.plot(L, y, "o-", color=col, lw=1.8, ms=6, zorder=5,
-                label="MD $\\eta_\\infty$ (orig.)" if src == "orig" else "MD $\\eta_\\infty$ (new)")
+    for i, (ax, (key, disp, smi, src, grp, exp40, exp100)) in enumerate(zip(axs, MOLS)):
+        cc = conv_curve(key, src, "313.15")
+        ax.plot([c[0] for c in cc], [c[1] for c in cc], "o-", color=C40, lw=1.8, ms=6,
+                zorder=5, label="MD 40 °C")
+        if src == "orig":
+            cc = conv_curve(key, src, "373.15")
+            ax.plot([c[0] for c in cc], [c[1] for c in cc], "o-", color=C100, lw=1.8, ms=6,
+                    zorder=5, label="MD 100 °C")
         if exp40[0] is not None:
-            ax.axhline(exp40[0], color="C3", ls="--", lw=1.3, alpha=.8, label=f"exp {exp40[0]:.2f}")
+            ax.axhline(exp40[0], color=C40, ls="--", lw=1.3, alpha=.75, label="exp 40 °C")
+        if exp100[0] is not None:
+            ax.axhline(exp100[0], color=C100, ls="--", lw=1.3, alpha=.75, label="exp 100 °C")
         ax.set_title(disp, fontsize=9.5)
+        ax.text(0.02, 0.98, f"({'abcdefgh'[i]})", transform=ax.transAxes, fontsize=12,
+                fontweight="bold", va="top")
         ax.set_xlabel("trajectory length (ns)"); ax.set_ylabel("$\\eta_\\infty$ (mPa·s)")
         ax.set_xticks(range(1, 9))
         ax.grid(alpha=.25)
-        ax.legend(fontsize=8, loc="lower right")
-    fig.suptitle("Green–Kubo viscosity convergence vs trajectory length — 40 °C, 10 replicas", fontsize=12)
-    fig.tight_layout(rect=[0, 0, 1, 0.97])
+    handles, labels = axs[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=4, fontsize=10.5, frameon=False,
+               bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
     p = os.path.join(OUT, "fig_convergence_8mol.png"); fig.savefig(p, dpi=160); plt.close(fig)
     print("wrote", p)
 
