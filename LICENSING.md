@@ -12,6 +12,10 @@ assignments) before the repository is flipped public:
 - `data/folds/canonical_molecules.duplicate_conflicts.csv` (values column)
 - `data/folds/original_dataset_with_outer_fold.csv`
 - `data/provenance/canonical_ml_dataset/property_label_provenance.csv` (value column)
+- `data/dataset_with_folds.csv`
+- `results/oof_predictions/oof_predictions_{density,viscosity,thermal_conductivity}.csv`
+  (`experimental_40C`/`experimental_100C` columns only — the model prediction columns
+  are derived quantities and safe)
 
 Files that are already value-free and safe to publish:
 
