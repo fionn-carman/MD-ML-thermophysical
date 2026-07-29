@@ -214,8 +214,8 @@ def run_tabular_or_sequence(experiment: Experiment, target: str, data: pd.DataFr
         rows = test[["molecule_id", "canonical_smiles"]].copy()
         rows["experiment"], rows["target"], rows["outer_fold"] = experiment.identifier, target, fold
         rows["y_true_model_scale"], rows["y_pred_model_scale"] = y_test, prediction
-        rows["y_true_original_scale"] = 10 ** y_test if target in VISCOSITY_TARGETS else y_test
-        rows["y_pred_original_scale"] = 10 ** prediction if target in VISCOSITY_TARGETS else prediction
+        rows["y_true_original_scale"] = np.exp(y_test) if target in VISCOSITY_TARGETS else y_test
+        rows["y_pred_original_scale"] = np.exp(prediction) if target in VISCOSITY_TARGETS else prediction
         prediction_sets.append(rows)
         selected.append({"experiment": experiment.identifier, "target": target, "outer_fold": fold, "selected_parameters": json.dumps(params), "validation_rmse": float(history.validation_rmse.min()), "selected_epoch": selected_epoch if experiment.framework not in {"sklearn", "xgboost"} else None, "train_n": len(train), "validation_n": len(validation), "test_n": len(test)})
     predictions = pd.concat(prediction_sets, ignore_index=True)

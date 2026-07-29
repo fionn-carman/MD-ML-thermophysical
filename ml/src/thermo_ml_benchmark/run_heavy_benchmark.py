@@ -138,8 +138,8 @@ def main() -> None:
         rows = test[["molecule_id", "canonical_smiles"]].copy()
         rows["experiment"], rows["target"], rows["outer_fold"] = experiment.identifier, args.target, fold
         rows["y_true_model_scale"], rows["y_pred_model_scale"] = y_test, prediction
-        rows["y_true_original_scale"] = 10 ** y_test if args.target in VISCOSITY_TARGETS else y_test
-        rows["y_pred_original_scale"] = 10 ** prediction if args.target in VISCOSITY_TARGETS else prediction
+        rows["y_true_original_scale"] = np.exp(y_test) if args.target in VISCOSITY_TARGETS else y_test
+        rows["y_pred_original_scale"] = np.exp(prediction) if args.target in VISCOSITY_TARGETS else prediction
         all_predictions.append(rows)
         write_frame(pd.DataFrame(history), output / "searches" / experiment.identifier / args.target / f"fold_{fold}.csv")
         selections.append({"experiment": experiment.identifier, "target": args.target, "outer_fold": fold, "selected_parameters": json.dumps(choice), "validation_rmse": best_loss})
