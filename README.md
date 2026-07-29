@@ -4,8 +4,8 @@ Reproducibility package for *Machine Learning and Molecular Dynamics for the
 Thermophysical Properties of Lubricant-Relevant Organic Liquids*
 (Ogbomo, Carman, Dini, Ewen).
 
-It contains everything needed to reproduce the ML benchmark (given licensed access to the
-source databases), the fixed cross-validation folds and out-of-fold predictions used for
+It contains everything needed to reproduce the ML benchmark, including the full labelled
+dataset (published with permission), the fixed cross-validation folds and out-of-fold predictions used for
 every result in the paper, and the complete SMILES-to-LAMMPS MD pipeline used for the
 eight-molecule Green–Kubo benchmark.
 
@@ -14,7 +14,7 @@ eight-molecule Green–Kubo benchmark.
 | Directory | Contents |
 |---|---|
 | `ml/` | Training and feature-generation code for all 25 model–representation combinations (`ml/src/thermo_ml_benchmark/`), benchmark runners (`ml/scripts/`), and the HPC launch scripts used for training (`ml/training/`). |
-| `data/` | `canonical_molecules_dynamic.csv`: the canonical benchmark dataset, one row per deduplicated molecule with the six property labels, the fixed molecule-level outer-fold assignment, and the viscosity source class. All viscosities are dynamic (mPa s); kinematic source values were converted via mu = nu * rho before deduplication (`ml/scripts/build_dynamic_viscosity_dataset.py`), with unresolvable duplicate conflicts listed in `canonical_molecules_dynamic.conflicts.csv` and build counts in the `.report.json`. |
+| `data/` | `canonical_molecules_dynamic.csv`: the canonical benchmark dataset, one row per deduplicated molecule with the six property labels, the fixed molecule-level outer-fold assignment, and per-label viscosity source classes (`viscosity_40c_source`, `viscosity_100c_source`). `data/source/` holds the raw compiled tables it is built from. All viscosities are dynamic (mPa s); kinematic source values were converted via mu = nu * rho before deduplication (`ml/scripts/build_dynamic_viscosity_dataset.py`), with unresolvable duplicate conflicts listed in `canonical_molecules_dynamic.conflicts.csv` and build counts in the `.report.json`. |
 | `results/` | `master_results.csv` (per-model, per-target RMSE, between-fold std, MAE, R² under the locked-fold protocol), paper-vs-reproduction comparison tables, per-model artifacts, learning-curve summaries, the full out-of-fold prediction matrices for all 25 models (`oof_predictions/`, one file per property), and the out-of-fold predictions for the eight MD benchmark molecules (`oof_preds_8mol*.json`). |
 | `md/tdm_pipeline/` | Single-submission MD pipeline: SMILES→LOPLS-AA system builder (`tools/`), LAMMPS input decks (`lammps/`), PBS submission layer (`pbs/`, `submit_pipeline.sh`, `config.sh`), truncated-ACF analysis (`analysis/`), and pre-built molecule boxes (`molecules/`). `PORTING.md` documents adapting it to another cluster or scheduler. |
 | `md/results/` | Per-molecule MD summary outputs: converged viscosity/thermal-conductivity/density values, uncertainties, and convergence-vs-trajectory-length data for both temperatures. |
@@ -44,10 +44,9 @@ in the revised manuscript:
 1. Install the environment: `conda env create -f environment/mol-rl-hpc-lock.yml` for the
    exact training versions, or `pip install -e ml/` (add `[heavy]` for the
    torch/transformer models) for a ranged install.
-2. Rebuild the labelled dataset from the licensed sources (NIST Chemistry WebBook and
-   Landolt-Börnstein) following the molecule list and per-molecule fold assignments in
-   `data/canonical_molecules_dynamic.csv` — the property values themselves cannot be
-   redistributed (see LICENSING.md).
+2. The full labelled dataset ships with the repository (published with permission —
+   see LICENSING.md): `data/canonical_molecules_dynamic.csv`, rebuilt from the source
+   tables in `data/source/` by `ml/scripts/build_dynamic_viscosity_dataset.py`.
 3. Run the locked-fold benchmark:
    `ml/scripts/run_table_s5.sh <data.csv> <splits.csv> <descriptor_cache> <output_dir>`
    (per-model HPC launchers in `ml/training/`). The outer-fold assignment embedded in

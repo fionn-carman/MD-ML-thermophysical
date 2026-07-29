@@ -2,7 +2,7 @@
 
 The original canonicalisation consumed a source table whose viscosity column mixed
 dynamic values (mPa s) with unconverted kinematic values (cSt). This script rebuilds
-the viscosity labels from data/thermophysical_properties_with_folds.csv, in which
+the viscosity labels from data/source/thermophysical_properties_with_folds.csv, in which
 kinematic rows are converted via mu = nu * rho where a same-source density exists and
 left empty otherwise. Density and thermal-conductivity labels, molecule IDs, and outer
 fold assignments are carried over unchanged from the canonical benchmark file.
@@ -50,10 +50,10 @@ def resolve_group(values: np.ndarray) -> tuple[float | None, str]:
 
 
 def main() -> None:
-    canonical = pd.read_csv(ROOT / "data/folds/canonical_molecules.csv")
-    folds = pd.read_csv(ROOT / "data/dataset_with_folds.csv")[["canonical_smiles", "outer_fold"]]
-    converted = pd.read_csv(ROOT / "data/thermophysical_properties_with_folds.csv")
-    original = pd.read_csv(ROOT / "data/folds/original_dataset_with_outer_fold.csv")
+    canonical = pd.read_csv(ROOT / "data/source/canonical_molecules.csv")
+    folds = pd.read_csv(ROOT / "data/source/dataset_with_folds.csv")[["canonical_smiles", "outer_fold"]]
+    converted = pd.read_csv(ROOT / "data/source/thermophysical_properties_with_folds.csv")
+    original = pd.read_csv(ROOT / "data/source/original_dataset_with_outer_fold.csv")
     if len(original) != len(converted):
         raise ValueError("source tables are no longer row-aligned")
 
@@ -71,18 +71,31 @@ def main() -> None:
         ).to_numpy()
 
     out = canonical.merge(folds, on="canonical_smiles", how="left")
-    flags = converted.drop_duplicates("canonical_smiles").set_index("canonical_smiles")["viscosity_method"]
     grouped = converted.groupby("canonical_smiles")
 
     conflicts: list[dict[str, object]] = []
     resolution_counts: dict[str, dict[str, int]] = {}
+    known_methods = {"Experimental", "PPDS 9", "ViscosityL", "REFPROP"}
     for target, source_column in VISCOSITY_SOURCES.items():
         labels: dict[str, float | None] = {}
+        # Per-label provenance: the source class of the row(s) whose converted value
+        # resolved this target's label, not a molecule-level first-row stand-in.
+        # Duplicate rows resolved to a median with differing methods are marked
+        # "mixed:<a>+<b>"; malformed source strings map to "method_not_recovered".
+        sources: dict[str, str | None] = {}
         counts: dict[str, int] = {}
         for smiles, group in grouped:
             value, how = resolve_group(group[source_column].to_numpy(dtype=float))
             labels[smiles] = value
             counts[how] = counts.get(how, 0) + 1
+            if value is not None:
+                methods = sorted({
+                    m if m in known_methods else "method_not_recovered"
+                    for m in group.loc[group[source_column].notna(), "viscosity_method"].fillna("method_not_recovered")
+                })
+                sources[smiles] = methods[0] if len(methods) == 1 else "mixed:" + "+".join(methods)
+            else:
+                sources[smiles] = None
             if how == "conflict":
                 conflicts.append({
                     "canonical_smiles": smiles,
@@ -90,9 +103,8 @@ def main() -> None:
                     "converted_values": ";".join(map(str, sorted(group[source_column].dropna().unique()))),
                 })
         out[target] = out["canonical_smiles"].map(labels)
+        out[f"{target}_source"] = out["canonical_smiles"].map(sources)
         resolution_counts[target] = counts
-
-    out["viscosity_source"] = out["canonical_smiles"].map(flags)
 
     report = {
         "conflict_rtol": CONFLICT_RTOL,
@@ -106,6 +118,10 @@ def main() -> None:
             ]
         },
         "viscosity_resolution": resolution_counts,
+        "viscosity_source_counts": {
+            target: out.loc[out[target].notna(), f"{target}_source"].value_counts().to_dict()
+            for target in VISCOSITY_SOURCES
+        },
         "viscosity_range": {
             target: [float(out[target].min()), float(out[target].max())]
             for target in VISCOSITY_SOURCES

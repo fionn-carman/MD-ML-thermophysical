@@ -23,6 +23,24 @@
       "conflict": 27
     }
   },
+  "viscosity_source_counts": {
+    "viscosity_40c": {
+      "Experimental": 445,
+      "PPDS 9": 207,
+      "ViscosityL": 141,
+      "REFPROP": 2,
+      "mixed:Experimental+ViscosityL": 2,
+      "mixed:Experimental+PPDS 9": 1
+    },
+    "viscosity_100c": {
+      "Experimental": 445,
+      "PPDS 9": 208,
+      "ViscosityL": 140,
+      "mixed:Experimental+ViscosityL": 5,
+      "mixed:Experimental+PPDS 9": 3,
+      "REFPROP": 2
+    }
+  },
   "viscosity_range": {
     "viscosity_40c": [
       0.54,

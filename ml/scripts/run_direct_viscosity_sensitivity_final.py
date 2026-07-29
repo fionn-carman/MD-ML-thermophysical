@@ -63,9 +63,15 @@ def main() -> None:
     assignments = pd.read_csv(Path(args.splits) / "shared_fold_assignments.csv")
     raw = pd.read_csv(args.data)
     data = normalize_training_data(raw, assignments)
-    if "Viscosity Prediction" not in data.columns:
-        raise ValueError("Expected the canonical dataset with the 'Viscosity Prediction' provenance column")
-    direct_ids = set(data.loc[data["Viscosity Prediction"] == "Experimental", "molecule_id"])
+    for target in TARGETS:
+        if f"{target}_source" not in data.columns:
+            raise ValueError(f"Expected per-label provenance column {target}_source in the canonical dataset")
+    # Per-label provenance: a molecule counts as direct for a target only when the
+    # label retained for that target resolved from explicitly experimental source rows.
+    direct_ids_by_target = {
+        target: set(data.loc[data[f"{target}_source"] == "Experimental", "molecule_id"])
+        for target in TARGETS
+    }
     cache = load_descriptor_cache(args.descriptor_cache)
     if cache is None:
         raise ValueError("Descriptor cache is required")
@@ -75,6 +81,7 @@ def main() -> None:
     rows = []
     for target in TARGETS:
         selected = pd.read_csv(Path(args.selected) / f"xgboost_descriptors__{target}.csv")
+        direct_ids = direct_ids_by_target[target]
         for fold in range(5):
             params = json.loads(selected.loc[selected.outer_fold == fold, "selected_parameters"].item())
             train, validation, test = split_frames(data, assignments, fold, target)

@@ -1,22 +1,16 @@
-# Licensing audit — REQUIRED before making this repository public
+# Data licensing
 
-The experimental property values come from the NIST Chemistry WebBook and the
-Landolt-Börnstein series, which are licensed and **cannot be redistributed**.
+The experimental/reference property values in this repository originate from the NIST
+Chemistry WebBook and the Landolt-Börnstein series. **Permission to publish these values
+has been obtained** (2026), so the full labelled canonical dataset
+(`data/canonical_molecules_dynamic.csv`), its source tables (`data/source/`), and all
+derived artifacts (OOF predictions with true-label columns, conflict lists) are included
+directly.
 
-The following files currently contain licensed property values and must be stripped of
-value columns (keeping molecule identity, availability masks, provenance class, and fold
-assignments) before the repository is flipped public:
+Requirements that remain:
 
-- `data/canonical_molecules_dynamic.csv` (the six property-label columns; molecule
-  identity, fold assignment, and `viscosity_source` are safe)
-- `data/canonical_molecules_dynamic.conflicts.csv` (`converted_values` column)
-- any `results/**/predictions.csv` or OOF-prediction export: the `y_true_*` /
-  `experimental_*` columns only — model prediction columns are derived quantities
-  and safe
-
-Files that are already value-free and safe to publish:
-
-- `data/shared_fold_assignments.csv`
-- `data/canonical_molecules_dynamic.report.json`
-- everything under `ml/`, `md/`, `analysis/`, `results/` (model predictions and metrics
-  are derived quantities, not source data)
+- Retain the source citations (NIST Chemistry WebBook; Landolt-Börnstein) in any reuse
+  of the property values, as done in the manuscript's Data Availability statement.
+- Do not present the correlation-recovered labels as direct measurements; per-label
+  provenance is recorded in the `viscosity_40c_source` / `viscosity_100c_source` columns
+  and the SI provenance table.
