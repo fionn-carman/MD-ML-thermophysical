@@ -1,0 +1,37 @@
+{
+  "conflict_rtol": 0.02,
+  "molecules": 1114,
+  "labels": {
+    "viscosity_40c": 798,
+    "viscosity_100c": 803,
+    "density_40c": 769,
+    "density_100c": 768,
+    "thermal_conductivity_40c": 784,
+    "thermal_conductivity_100c": 785
+  },
+  "viscosity_resolution": {
+    "viscosity_40c": {
+      "single": 796,
+      "conflict": 31,
+      "missing": 285,
+      "median_within_tolerance": 2
+    },
+    "viscosity_100c": {
+      "single": 795,
+      "median_within_tolerance": 8,
+      "missing": 284,
+      "conflict": 27
+    }
+  },
+  "viscosity_range": {
+    "viscosity_40c": [
+      0.54,
+      56.3
+    ],
+    "viscosity_100c": [
+      0.29,
+      22.0
+    ]
+  },
+  "note": "density/TC labels and folds unchanged from canonical_molecules.csv; viscosity rebuilt dynamic-only (dynamic rows verbatim from original table, kinematic rows converted via nu*rho) with conversion before deduplication"
+}

@@ -7,11 +7,12 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 export KMP_DUPLICATE_LIB_OK=TRUE
 
-# This canonical, conflict-screened data is the closest recoverable input to the submitted
-# benchmark.  The root data/ file is the reviewer-facing full dynamic-viscosity export and is
-# deliberately not the default benchmark input because it retains duplicate source rows.
-DATA=${DATA:-"$ROOT/deliverables/folds/canonical_molecules.csv"}
-SPLITS=${SPLITS:-"$ROOT/deliverables/folds"}
+# Canonical benchmark input: deduplicated, dynamic-only viscosities (kinematic source
+# values converted via mu = nu * rho before deduplication; see
+# ml/scripts/build_dynamic_viscosity_dataset.py). SPLITS is the directory holding the
+# value-free shared_fold_assignments.csv with the locked outer folds and inner roles.
+DATA=${DATA:-"$ROOT/../data/canonical_molecules_dynamic.csv"}
+SPLITS=${SPLITS:-"$ROOT/../data"}
 DESCRIPTOR_CACHE=${DESCRIPTOR_CACHE:-"$ROOT/data/descriptors"}
 OUTPUT=${OUTPUT:-"$ROOT/results/table_s5"}
 TRIALS=${TRIALS:-25}

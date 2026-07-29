@@ -14,7 +14,7 @@ eight-molecule Green–Kubo benchmark.
 | Directory | Contents |
 |---|---|
 | `ml/` | Training and feature-generation code for all 25 model–representation combinations (`ml/src/thermo_ml_benchmark/`), benchmark runners (`ml/scripts/`), and the HPC launch scripts used for training (`ml/training/`). |
-| `data/` | Fixed five molecule-level outer folds (`data/folds/`, including value-free fold assignments), per-label source provenance (`data/provenance/`), the canonical dataset with fold assignments, and `dataset_with_folds.csv` (one row per deduplicated molecule: six targets + outer fold). |
+| `data/` | `canonical_molecules_dynamic.csv`: the canonical benchmark dataset, one row per deduplicated molecule with the six property labels, the fixed molecule-level outer-fold assignment, and the viscosity source class. All viscosities are dynamic (mPa s); kinematic source values were converted via mu = nu * rho before deduplication (`ml/scripts/build_dynamic_viscosity_dataset.py`), with unresolvable duplicate conflicts listed in `canonical_molecules_dynamic.conflicts.csv` and build counts in the `.report.json`. |
 | `results/` | `master_results.csv` (per-model, per-target RMSE, between-fold std, MAE, R² under the locked-fold protocol), paper-vs-reproduction comparison tables, per-model artifacts, learning-curve summaries, the full out-of-fold prediction matrices for all 25 models (`oof_predictions/`, one file per property), and the out-of-fold predictions for the eight MD benchmark molecules (`oof_preds_8mol*.json`). |
 | `md/tdm_pipeline/` | Single-submission MD pipeline: SMILES→LOPLS-AA system builder (`tools/`), LAMMPS input decks (`lammps/`), PBS submission layer (`pbs/`, `submit_pipeline.sh`, `config.sh`), truncated-ACF analysis (`analysis/`), and pre-built molecule boxes (`molecules/`). `PORTING.md` documents adapting it to another cluster or scheduler. |
 | `md/results/` | Per-molecule MD summary outputs: converged viscosity/thermal-conductivity/density values, uncertainties, and convergence-vs-trajectory-length data for both temperatures. |
@@ -26,10 +26,13 @@ eight-molecule Green–Kubo benchmark.
 1. Install the pinned environment: `pip install -e ml/` (add `[heavy]` for the
    torch/transformer models).
 2. Rebuild the labelled dataset from the licensed sources (NIST Chemistry WebBook and
-   Landolt-Börnstein) using the canonical molecule list and provenance files in
-   `data/` — the property values themselves cannot be redistributed (see LICENSING.md).
-3. Run the locked-fold benchmark: `ml/scripts/run_table_s5.sh` (per-model HPC launchers
-   in `ml/training/`). Fold definitions in `data/folds/` are used by every run.
+   Landolt-Börnstein) following the molecule list and per-molecule fold assignments in
+   `data/canonical_molecules_dynamic.csv` — the property values themselves cannot be
+   redistributed (see LICENSING.md).
+3. Run the locked-fold benchmark:
+   `ml/scripts/run_table_s5.sh <data.csv> <splits.csv> <descriptor_cache> <output_dir>`
+   (per-model HPC launchers in `ml/training/`). The outer-fold assignment embedded in
+   the dataset is used by every run.
 4. Aggregate with `ml/scripts/build_comparison_csv.py`; the reference output is
    `results/master_results.csv`.
 
