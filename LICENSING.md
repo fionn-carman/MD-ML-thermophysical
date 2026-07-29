@@ -7,21 +7,16 @@ The following files currently contain licensed property values and must be strip
 value columns (keeping molecule identity, availability masks, provenance class, and fold
 assignments) before the repository is flipped public:
 
-- `data/thermophysical_properties_with_folds.csv`
-- `data/folds/canonical_molecules.csv`
-- `data/folds/canonical_molecules.duplicate_conflicts.csv` (values column)
-- `data/folds/original_dataset_with_outer_fold.csv`
-- `data/provenance/canonical_ml_dataset/property_label_provenance.csv` (value column)
-- `data/dataset_with_folds.csv`
-- `results/oof_predictions/oof_predictions_{density,viscosity,thermal_conductivity}.csv`
-  (`experimental_40C`/`experimental_100C` columns only — the model prediction columns
-  are derived quantities and safe)
+- `data/canonical_molecules_dynamic.csv` (the six property-label columns; molecule
+  identity, fold assignment, and `viscosity_source` are safe)
+- `data/canonical_molecules_dynamic.conflicts.csv` (`converted_values` column)
+- any `results/**/predictions.csv` or OOF-prediction export: the `y_true_*` /
+  `experimental_*` columns only — model prediction columns are derived quantities
+  and safe
 
 Files that are already value-free and safe to publish:
 
-- `data/folds/molecule_fold_assignments.csv`
-- `data/folds/shared_fold_assignments.csv`
-- `data/folds/split_report.json`, `canonical_molecules.report.json`
-- `data/provenance/*/property_label_provenance_summary.csv`
+- `data/shared_fold_assignments.csv`
+- `data/canonical_molecules_dynamic.report.json`
 - everything under `ml/`, `md/`, `analysis/`, `results/` (model predictions and metrics
   are derived quantities, not source data)

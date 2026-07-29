@@ -18,8 +18,8 @@ on all test labels and on the directly-measured test subset.
 
 Usage:
   PYTHONPATH=src python3 scripts/run_direct_viscosity_sensitivity_final.py \
-      --data deliverables/folds/canonical_molecules.csv \
-      --splits deliverables/folds \
+      --data data/canonical_molecules_dynamic.csv \
+      --splits data \
       --selected deliverables/table_s5_artifacts/xgboost_descriptors/selected_parameters \
       --descriptor-cache cache/descriptors \
       --output deliverables/direct_viscosity_sensitivity_final

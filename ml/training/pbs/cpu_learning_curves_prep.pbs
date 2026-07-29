@@ -24,12 +24,12 @@ echo "Start: $(date)"
 
 echo "--- Descriptor cache (resumable) ---"
 python -m thermo_ml_benchmark.prepare_descriptor_cache \
-    --data deliverables/folds/canonical_molecules.csv \
+    --data data/canonical_molecules_dynamic.csv \
     --output data/descriptors --chunk-size 25
 
 echo "--- Frozen ChemBERTa embedding cache (no-op if already complete) ---"
 python -m thermo_ml_benchmark.prepare_chemberta_cache \
-    --data deliverables/folds/canonical_molecules.csv \
+    --data data/canonical_molecules_dynamic.csv \
     --output deliverables/learning_curves/chemberta_embedding_cache.pkl
 
 echo "End: $(date)"

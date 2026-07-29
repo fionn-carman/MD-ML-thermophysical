@@ -1,7 +1,7 @@
 # MD-ML-thermophysical
 
-Reproducibility package for *Benchmarking Molecular Dynamics Simulations and Machine
-Learning Methods for Predicting the Thermophysical Properties of Organic Liquids*
+Reproducibility package for *Machine Learning and Molecular Dynamics for the
+Thermophysical Properties of Lubricant-Relevant Organic Liquids*
 (Ogbomo, Carman, Dini, Ewen).
 
 It contains everything needed to reproduce the ML benchmark (given licensed access to the
@@ -19,12 +19,31 @@ eight-molecule Green–Kubo benchmark.
 | `md/tdm_pipeline/` | Single-submission MD pipeline: SMILES→LOPLS-AA system builder (`tools/`), LAMMPS input decks (`lammps/`), PBS submission layer (`pbs/`, `submit_pipeline.sh`, `config.sh`), truncated-ACF analysis (`analysis/`), and pre-built molecule boxes (`molecules/`). `PORTING.md` documents adapting it to another cluster or scheduler. |
 | `md/results/` | Per-molecule MD summary outputs: converged viscosity/thermal-conductivity/density values, uncertainties, and convergence-vs-trajectory-length data for both temperatures. |
 | `analysis/` | Figure and analysis scripts that turn the MD outputs and OOF predictions into the manuscript figures and tables. |
-| `environment/` | Pinned Python environment (`pyproject.toml`) for the ML code and the conda environment for the MD system builder. |
+| `environment/` | Python environment for the ML code: `pyproject.toml` (ranged install) and `mol-rl-hpc-lock.yml`, the exact `conda env export` of the environment used for every training run; plus the conda environment for the MD system builder. |
+
+## Differences from the originally submitted implementation
+
+The revised benchmark is a re-implementation under a shared leakage-free protocol, not a
+bit-for-bit rerun of the originally submitted scripts. Known differences, all disclosed
+in the revised manuscript:
+
+- Viscosity labels are rebuilt dynamic-only (kinematic source values converted via
+  mu = nu * rho before deduplication); the originally submitted dataset mixed units.
+- The locked five-fold molecule-level splits and validation-only random search replace
+  the original per-model split and tuning choices.
+- The Mordred/RDKit descriptor set is re-derived with the pinned environment; the
+  per-fold feature cache records the exact fitted columns.
+- The graph models use the 3D-augmented features described in the SI (bond lengths and
+  MMFF94 partial charges from ETKDG conformers).
+- The ChemBERTa checkpoint is `DeepChem/ChemBERTa-77M-MTR`.
+- The out-of-distribution analysis is a new training-only-fitted workflow, not the
+  original RFE-based analysis.
 
 ## Reproducing the ML benchmark
 
-1. Install the pinned environment: `pip install -e ml/` (add `[heavy]` for the
-   torch/transformer models).
+1. Install the environment: `conda env create -f environment/mol-rl-hpc-lock.yml` for the
+   exact training versions, or `pip install -e ml/` (add `[heavy]` for the
+   torch/transformer models) for a ranged install.
 2. Rebuild the labelled dataset from the licensed sources (NIST Chemistry WebBook and
    Landolt-Börnstein) following the molecule list and per-molecule fold assignments in
    `data/canonical_molecules_dynamic.csv` — the property values themselves cannot be

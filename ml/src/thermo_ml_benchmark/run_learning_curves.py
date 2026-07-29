@@ -29,8 +29,8 @@ The runner emits the full reproducibility bundle described in the rebuttal reque
 Example
 -------
     python -m thermo_ml_benchmark.run_learning_curves \
-      --data deliverables/folds/canonical_molecules.csv \
-      --assignments deliverables/folds/shared_fold_assignments.csv \
+      --data data/canonical_molecules_dynamic.csv \
+      --assignments data/shared_fold_assignments.csv \
       --output deliverables/learning_curves \
       --targets viscosity_40c density_40c thermal_conductivity_40c \
       --models xgboost_descriptors chemberta_embeddings \

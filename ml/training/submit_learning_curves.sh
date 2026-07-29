@@ -63,13 +63,13 @@ run ssh_cmd "
 
     echo '--- Descriptor cache ---'
     python -m thermo_ml_benchmark.prepare_descriptor_cache \
-        --data deliverables/folds/canonical_molecules.csv \
+        --data data/canonical_molecules_dynamic.csv \
         --output data/descriptors --chunk-size 25
 
     echo '--- Frozen ChemBERTa embedding cache (built once to avoid array races) ---'
     mkdir -p deliverables/learning_curves
     python -m thermo_ml_benchmark.prepare_chemberta_cache \
-        --data deliverables/folds/canonical_molecules.csv \
+        --data data/canonical_molecules_dynamic.csv \
         --output deliverables/learning_curves/chemberta_embedding_cache.pkl
 
     mkdir -p logs results/learning_curves

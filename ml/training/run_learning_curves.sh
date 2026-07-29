@@ -10,8 +10,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 export KMP_DUPLICATE_LIB_OK=TRUE
 
-DATA=${DATA:-"$ROOT/deliverables/folds/canonical_molecules.csv"}
-ASSIGNMENTS=${ASSIGNMENTS:-"$ROOT/deliverables/folds/shared_fold_assignments.csv"}
+DATA=${DATA:-"$ROOT/data/canonical_molecules_dynamic.csv"}
+ASSIGNMENTS=${ASSIGNMENTS:-"$ROOT/data/shared_fold_assignments.csv"}
 DESCRIPTOR_CACHE=${DESCRIPTOR_CACHE:-"$ROOT/data/descriptors"}
 CHEMBERTA_CACHE=${CHEMBERTA_CACHE:-"$ROOT/deliverables/learning_curves/chemberta_embedding_cache.pkl"}
 OUTPUT=${OUTPUT:-"$ROOT/results/learning_curves"}

@@ -62,8 +62,8 @@ def run(data: pd.DataFrame, assignments: pd.DataFrame, direct_names: set[str], t
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", default="deliverables/folds/canonical_molecules.csv")
-    parser.add_argument("--splits", default="deliverables/folds/shared_fold_assignments.csv")
+    parser.add_argument("--data", default="data/canonical_molecules_dynamic.csv")
+    parser.add_argument("--splits", default="data/shared_fold_assignments.csv")
     parser.add_argument("--provenance", default="deliverables/provenance/canonical_ml_dataset/property_label_provenance.csv")
     parser.add_argument("--output", default="deliverables/direct_viscosity_sensitivity")
     parser.add_argument("--trials", type=int, default=5)

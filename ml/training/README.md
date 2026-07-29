@@ -12,8 +12,8 @@ bash training/train_xgboost_descriptors.sh
 
 The default inputs are:
 
-- `deliverables/folds/canonical_molecules.csv` (closest recoverable benchmark input)
-- `deliverables/folds/shared_fold_assignments.csv`
+- `data/canonical_molecules_dynamic.csv` (closest recoverable benchmark input)
+- `data/shared_fold_assignments.csv`
 - `data/descriptors` (create with `python -m thermo_ml_benchmark.prepare_descriptor_cache ...`)
 
 Override a location by setting `DATA`, `SPLITS`, `DESCRIPTOR_CACHE`, `OUTPUT`, or `TRIALS`, for example:

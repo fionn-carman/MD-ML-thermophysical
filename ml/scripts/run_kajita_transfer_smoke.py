@@ -231,8 +231,8 @@ def run_kajita_curve(data, splits, kajita, target: str, multipliers: list[int], 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--experimental", default="deliverables/folds/canonical_molecules.csv")
-    parser.add_argument("--splits", default="deliverables/folds/shared_fold_assignments.csv")
+    parser.add_argument("--experimental", default="data/canonical_molecules_dynamic.csv")
+    parser.add_argument("--splits", default="data/shared_fold_assignments.csv")
     parser.add_argument("--kajita", default="/tmp/MLForTribology/Analysis/Initial Analysis/KajitaDatasetProperties.csv")
     parser.add_argument("--output", default="deliverables/kajita_transfer_smoke")
     parser.add_argument("--trials", type=int, default=5)
