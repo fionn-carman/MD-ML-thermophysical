@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+random_forest_descriptors,density_100c,0,"{""n_estimators"": 1000, ""min_samples_split"": 5, ""min_samples_leaf"": 6, ""max_features"": ""sqrt"", ""max_depth"": 10}",0.03955543343583788,,525,93,150
+random_forest_descriptors,density_100c,1,"{""n_estimators"": 1000, ""min_samples_split"": 2, ""min_samples_leaf"": 2, ""max_features"": ""log2"", ""max_depth"": 30}",0.042346079765334915,,520,94,154
+random_forest_descriptors,density_100c,2,"{""n_estimators"": 100, ""min_samples_split"": 10, ""min_samples_leaf"": 2, ""max_features"": ""sqrt"", ""max_depth"": null}",0.04356630610345493,,518,97,153
+random_forest_descriptors,density_100c,3,"{""n_estimators"": 200, ""min_samples_split"": 2, ""min_samples_leaf"": 2, ""max_features"": ""log2"", ""max_depth"": 500}",0.044255178831261614,,520,96,152
+random_forest_descriptors,density_100c,4,"{""n_estimators"": 100, ""min_samples_split"": 2, ""min_samples_leaf"": 4, ""max_features"": ""log2"", ""max_depth"": 500}",0.04126128807469873,,517,92,159

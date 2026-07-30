@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+svm_embeddings,density_100c,0,"{""kernel"": ""linear"", ""epsilon"": 0.01, ""C"": 10}",0.03998311249289518,,525,93,150
+svm_embeddings,density_100c,1,"{""kernel"": ""rbf"", ""epsilon"": 0.01, ""C"": 0.1}",0.04424467319422717,,520,94,154
+svm_embeddings,density_100c,2,"{""kernel"": ""linear"", ""epsilon"": 0.01, ""C"": 0.1}",0.053057677988642485,,518,97,153
+svm_embeddings,density_100c,3,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 0.1}",0.043158537652133185,,520,96,152
+svm_embeddings,density_100c,4,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 0.1}",0.03985834161427255,,517,92,159

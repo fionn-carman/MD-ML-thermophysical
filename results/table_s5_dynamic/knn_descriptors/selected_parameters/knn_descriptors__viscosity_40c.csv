@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+knn_descriptors,viscosity_40c,0,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 7, ""leaf_size"": 30, ""algorithm"": ""kd_tree""}",0.32746715914382124,,546,98,154
+knn_descriptors,viscosity_40c,1,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 5, ""leaf_size"": 30, ""algorithm"": ""kd_tree""}",0.40778344033433417,,544,92,162
+knn_descriptors,viscosity_40c,2,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 7, ""leaf_size"": 20, ""algorithm"": ""auto""}",0.3844660905520844,,537,98,163
+knn_descriptors,viscosity_40c,3,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 5, ""leaf_size"": 200, ""algorithm"": ""brute""}",0.38039502127217023,,540,99,159
+knn_descriptors,viscosity_40c,4,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 2, ""leaf_size"": 40, ""algorithm"": ""ball_tree""}",0.48469374024571227,,539,99,160

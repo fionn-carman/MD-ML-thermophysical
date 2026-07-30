@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+svm_fingerprints,thermal_conductivity_100c,0,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 10}",0.011963617927244893,,538,94,153
+svm_fingerprints,thermal_conductivity_100c,1,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 1}",0.013340860234510263,,534,95,156
+svm_fingerprints,thermal_conductivity_100c,2,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 1}",0.013030255093698914,,528,99,158
+svm_fingerprints,thermal_conductivity_100c,3,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 0.01}",0.013494051644163563,,531,98,156
+svm_fingerprints,thermal_conductivity_100c,4,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 1}",0.013611621434632792,,531,92,162

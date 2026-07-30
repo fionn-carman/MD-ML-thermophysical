@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+svm_embeddings,thermal_conductivity_40c,0,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 1}",0.012047045885913599,,537,94,153
+svm_embeddings,thermal_conductivity_40c,1,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 1}",0.00974767005316625,,533,95,156
+svm_embeddings,thermal_conductivity_40c,2,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 1}",0.008312924584512093,,527,99,158
+svm_embeddings,thermal_conductivity_40c,3,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 0.01}",0.007784662504743962,,531,98,155
+svm_embeddings,thermal_conductivity_40c,4,"{""kernel"": ""linear"", ""epsilon"": 0.001, ""C"": 1}",0.008770829035648391,,530,92,162

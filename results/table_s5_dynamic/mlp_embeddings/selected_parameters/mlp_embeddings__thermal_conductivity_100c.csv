@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+mlp_embeddings,thermal_conductivity_100c,0,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""rmsprop"", ""hidden"": 128, ""layers"": 5}",0.008063027635216713,29,538,94,153
+mlp_embeddings,thermal_conductivity_100c,1,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""rmsprop"", ""hidden"": 32, ""layers"": 5}",0.012607106007635593,40,534,95,156
+mlp_embeddings,thermal_conductivity_100c,2,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""rmsprop"", ""hidden"": 128, ""layers"": 4}",0.008559029549360275,49,528,99,158
+mlp_embeddings,thermal_conductivity_100c,3,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""rmsprop"", ""hidden"": 128, ""layers"": 5}",0.007529186084866524,61,531,98,156
+mlp_embeddings,thermal_conductivity_100c,4,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""rmsprop"", ""hidden"": 128, ""layers"": 5}",0.008884105831384659,37,531,92,162

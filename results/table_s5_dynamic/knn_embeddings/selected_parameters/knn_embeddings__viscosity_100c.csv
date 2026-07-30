@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+knn_embeddings,viscosity_100c,0,"{""weights"": ""distance"", ""p"": 3, ""n_neighbors"": 5, ""leaf_size"": 500, ""algorithm"": ""auto""}",0.2952507880207067,,550,98,155
+knn_embeddings,viscosity_100c,1,"{""weights"": ""distance"", ""p"": 3, ""n_neighbors"": 5, ""leaf_size"": 200, ""algorithm"": ""ball_tree""}",0.38985097652244893,,550,91,162
+knn_embeddings,viscosity_100c,2,"{""weights"": ""distance"", ""p"": 2, ""n_neighbors"": 7, ""leaf_size"": 20, ""algorithm"": ""auto""}",0.3494766893667867,,541,98,164
+knn_embeddings,viscosity_100c,3,"{""weights"": ""distance"", ""p"": 3, ""n_neighbors"": 2, ""leaf_size"": 40, ""algorithm"": ""kd_tree""}",0.3881676572922554,,543,99,161
+knn_embeddings,viscosity_100c,4,"{""weights"": ""uniform"", ""p"": 3, ""n_neighbors"": 2, ""leaf_size"": 10, ""algorithm"": ""kd_tree""}",0.37823887416670604,,542,100,161

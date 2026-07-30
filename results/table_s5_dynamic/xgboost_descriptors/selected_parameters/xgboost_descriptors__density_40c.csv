@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+xgboost_descriptors,density_40c,0,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.2, ""max_depth"": 50, ""min_child_weight"": 6, ""n_estimators"": 5000, ""subsample"": 0.7205809709904824}",0.04220891913679284,,526,93,150
+xgboost_descriptors,density_40c,1,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.1, ""max_depth"": 6, ""min_child_weight"": 4, ""n_estimators"": 100, ""subsample"": 0.8164095566792399}",0.04471951236925844,,521,94,154
+xgboost_descriptors,density_40c,2,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.1, ""max_depth"": 3, ""min_child_weight"": 4, ""n_estimators"": 100, ""subsample"": 0.7095215399855417}",0.04443037061845995,,518,97,154
+xgboost_descriptors,density_40c,3,"{""colsample_bytree"": 1.0, ""learning_rate"": 0.1, ""max_depth"": 3, ""min_child_weight"": 3, ""n_estimators"": 200, ""subsample"": 0.8326670517917897}",0.04253640031238206,,520,97,152
+xgboost_descriptors,density_40c,4,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.01, ""max_depth"": 4, ""min_child_weight"": 4, ""n_estimators"": 2000, ""subsample"": 0.7127853647993562}",0.04061278722577848,,518,92,159

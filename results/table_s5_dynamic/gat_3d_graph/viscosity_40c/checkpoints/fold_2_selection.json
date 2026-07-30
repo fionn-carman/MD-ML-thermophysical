@@ -1,0 +1,1 @@
+{"experiment": "gat_3d_graph", "target": "viscosity_40c", "outer_fold": 2, "selected_parameters": "{\"hidden\": 16, \"layers\": 2, \"heads\": 4, \"dropout\": 0.0, \"learning_rate\": 0.003086927848028371, \"batch_size\": 16, \"optimizer\": \"adam\"}", "validation_rmse": 0.7428647928510494}

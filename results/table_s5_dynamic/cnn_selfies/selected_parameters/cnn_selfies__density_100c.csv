@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+cnn_selfies,density_100c,0,"{""learning_rate"": 0.001, ""batch_size"": 32, ""optimizer"": ""adam"", ""hidden"": 32, ""layers"": 4, ""filters"": 128, ""kernel"": 7}",0.04073457047343254,45,525,93,150
+cnn_selfies,density_100c,1,"{""learning_rate"": 0.001, ""batch_size"": 32, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 3, ""filters"": 32, ""kernel"": 7}",0.043925367295742035,39,520,94,154
+cnn_selfies,density_100c,2,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 1, ""filters"": 128, ""kernel"": 5}",0.04425251856446266,35,518,97,153
+cnn_selfies,density_100c,3,"{""learning_rate"": 0.001, ""batch_size"": 32, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 3, ""filters"": 64, ""kernel"": 7}",0.04300376772880554,53,520,96,152
+cnn_selfies,density_100c,4,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 32, ""layers"": 4, ""filters"": 128, ""kernel"": 7}",0.04374905303120613,46,517,92,159

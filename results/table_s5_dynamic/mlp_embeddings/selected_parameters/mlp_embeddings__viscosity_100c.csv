@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+mlp_embeddings,viscosity_100c,0,"{""learning_rate"": 0.001, ""batch_size"": 64, ""optimizer"": ""rmsprop"", ""hidden"": 128, ""layers"": 3}",0.2894010841846466,48,550,98,155
+mlp_embeddings,viscosity_100c,1,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""adam"", ""hidden"": 128, ""layers"": 1}",0.2986811101436615,56,550,91,162
+mlp_embeddings,viscosity_100c,2,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 128, ""layers"": 2}",0.3172342777252197,58,541,98,164
+mlp_embeddings,viscosity_100c,3,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 5}",0.3499058485031128,18,543,99,161
+mlp_embeddings,viscosity_100c,4,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 5}",0.2992936968803406,24,542,100,161

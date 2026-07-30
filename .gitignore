@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 *.npz
 *.tar.gz
+
+# Model weight artifacts are too large for git; regenerate with the training scripts
+results/**/models/
+*.joblib
+*.pt

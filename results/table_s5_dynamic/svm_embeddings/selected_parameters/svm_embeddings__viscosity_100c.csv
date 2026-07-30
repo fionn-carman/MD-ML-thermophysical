@@ -1,0 +1,6 @@
+experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
+svm_embeddings,viscosity_100c,0,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 5}",0.2861873433957235,,550,98,155
+svm_embeddings,viscosity_100c,1,"{""kernel"": ""linear"", ""epsilon"": 0.1, ""C"": 0.1}",0.3020404370262784,,550,91,162
+svm_embeddings,viscosity_100c,2,"{""kernel"": ""rbf"", ""epsilon"": 0.1, ""C"": 1}",0.3121827595052558,,541,98,164
+svm_embeddings,viscosity_100c,3,"{""kernel"": ""rbf"", ""epsilon"": 0.01, ""C"": 3}",0.36484631488536995,,543,99,161
+svm_embeddings,viscosity_100c,4,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 3}",0.3011581439731833,,542,100,161
