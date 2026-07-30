@@ -21,11 +21,11 @@ MOLS = [
     ("Squalane",            "CC(C)CCCC(C)CCCC(C)CCCCC(C)CCCC(C)CCCC(C)C", (0.123, 0.241), (0.115, 0.215)),
     ("Nonylcyclohexane",    "CCCCCCCCCC1CCCCC1",                          (0.136, 0.231), None),
     ("4-Hexyl-1,7-diphenylheptane", "CCCCCCC(CCCc1ccccc1)CCCc1ccccc1",    (0.167, 0.186), (0.158, 0.174)),
-    ("2-(1-Propylheptyl)naphthalene", "CCCCCCC(CCC)c1ccc2ccccc2c1",       (0.210, 0.225), None),
+    ("2-(1-Propylheptyl)naphthalene", "CCCCCCC(CCC)c1ccc2ccccc2c1",       (0.210, 0.225), (0.199, 0.215)),
     ("Decyl stearate",      "CCCCCCCCCCCCCCCCCC(=O)OCCCCCCCCCC",          (0.160, 0.251), (0.154, 0.237)),
-    ("Bis(2-ethylhexyl) sebacate", "CCCCC(CC)COC(=O)CCCCCCCCC(=O)OCC(CC)CCCC", (0.177, 0.248), None),
+    ("Bis(2-ethylhexyl) sebacate", "CCCCC(CC)COC(=O)CCCCCCCCC(=O)OCC(CC)CCCC", (0.177, 0.248), (0.167, 0.250)),
     ("7,10,13-Trioxanonadecane", "CCCCCCOCCOCCOCCCCCC",                    (0.195, 0.211), (0.183, 0.192)),
-    ("Tetraethylene glycol diethyl ether", "CCOCCOCCOCCOCCOCC",           (0.212, 0.252), None),
+    ("Tetraethylene glycol diethyl ether", "CCOCCOCCOCCOCCOCC",           (0.212, 0.252), (0.199, 0.242)),
 ]
 
 
