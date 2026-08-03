@@ -22,9 +22,7 @@ import matplotlib.transforms as mtransforms
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PIPE = os.path.dirname(HERE)
-ORIG = os.path.join(PIPE, "md", "results")   # repo-local MD summary outputs
-DATA = os.path.join(PIPE, "md", "results")
-PRED = os.path.join(PIPE, "results")
+ORIG = "/Users/fionncarman/Desktop/HIGH_THROUGHPUT_STUDIES/TDM_40C_100C_analysis"
 OUT = os.path.join(HERE, "figures"); os.makedirs(OUT, exist_ok=True)
 
 # ---- 8-molecule master table, ORDERED BY FUNCTIONAL GROUP -------------------
@@ -65,7 +63,7 @@ def orig_100C():
 
 def load_md(temp):
     tag = "40C" if temp == 40 else "100C"
-    new_res = {r["mol"]: r for r in json.load(open(os.path.join(DATA, f"results_new4_{tag}.json")))}
+    new_res = {r["mol"]: r for r in json.load(open(os.path.join(HERE, f"results_{tag}.json")))}
     o100 = orig_100C() if temp == 100 else None
     md = {}
     for key, _, _, src, _, _, _ in MOLS:
@@ -86,7 +84,7 @@ def load_md(temp):
 
 def load_oof(temp):
     f = "oof_preds_8mol.json" if temp == 40 else "oof_preds_8mol_100C.json"
-    oof = json.load(open(os.path.join(PRED, f)))["preds"]
+    oof = json.load(open(os.path.join(HERE, f)))["preds"]
     if temp == 40:  # diester kappa/rho absent from ML sets -> full-model OOS (locked values)
         oof["bis2ethylhexyl_sebacate"]["kappa"] = 0.1678
         oof["bis2ethylhexyl_sebacate"]["rho"] = 0.9251
@@ -99,11 +97,6 @@ C_MD, C_EXP, C_ML = "#0072B2", "#7A7A7A", "#E69F00"       # MD / exp / ML-OOF
 
 def _dev_label(ax, xpos, top, val, exp, color):
     if exp is None or val is None:
-        return
-    if val == 0:            # pending simulation: no bar, no deviation
-        ymin, ymax_ax = ax.get_ylim()
-        ax.text(xpos, ymin + 0.10 * (ymax_ax - ymin), "not yet simulated",
-                ha="center", va="bottom", fontsize=6.6, color="0.5", rotation=90)
         return
     d = (val / exp - 1.0) * 100.0
     lab = "0%" if abs(d) < 0.5 else f"{d:+.0f}%"
@@ -217,14 +210,16 @@ C40, C100 = "#0072B2", "#D55E00"  # 40 C blue, 100 C red
 
 def fig_convergence():
     """eta_inf vs trajectory length, 2x4 grid, (a)-(h): 40 C blue, 100 C red,
-    dashed experimental lines in matching colors (both T always shown; the new
-    molecules have 40 C MD only until the 100 C runs finish)."""
+    dashed experimental lines in matching colors; MD curves drawn for every
+    temperature whose results exist on disk."""
     fig, axs = plt.subplots(2, 4, figsize=(16, 7)); axs = axs.ravel()
     for i, (ax, (key, disp, smi, src, grp, exp40, exp100)) in enumerate(zip(axs, MOLS)):
         cc = conv_curve(key, src, "313.15")
         ax.plot([c[0] for c in cc], [c[1] for c in cc], "o-", color=C40, lw=1.8, ms=6,
                 zorder=5, label="MD 40 °C")
-        if src == "orig":
+        has100 = (os.path.exists(os.path.join(ORIG, f"acf_{key}_T373.15.npz")) if src == "orig"
+                  else os.path.isdir(os.path.join(PIPE, "results", key, "T373.15K")))
+        if has100:
             cc = conv_curve(key, src, "373.15")
             ax.plot([c[0] for c in cc], [c[1] for c in cc], "o-", color=C100, lw=1.8, ms=6,
                     zorder=5, label="MD 100 °C")

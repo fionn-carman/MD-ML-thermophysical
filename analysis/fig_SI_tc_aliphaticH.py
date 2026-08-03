@@ -4,8 +4,8 @@
 Supports the main-text observation that the LOPLS-AA over-prediction of thermal
 conductivity orders by the density of aliphatic C-H bonds. The descriptor is the number
 of hydrogens bonded to non-aromatic carbon, divided by the heavy-atom count, computed
-from each molecule's SMILES with RDKit. Filled markers are 40 C (all eight molecules);
-open markers are 100 C where the simulations are complete.
+from each molecule's SMILES with RDKit. Filled markers are 40 C, open markers 100 C
+(all eight molecules at both temperatures).
 """
 import os
 import numpy as np
@@ -19,7 +19,7 @@ OUT = os.path.join(HERE, "figures"); os.makedirs(OUT, exist_ok=True)
 # name, SMILES, (exp kappa, MD kappa) at 40 C, and at 100 C (None where not yet simulated)
 MOLS = [
     ("Squalane",            "CC(C)CCCC(C)CCCC(C)CCCCC(C)CCCC(C)CCCC(C)C", (0.123, 0.241), (0.115, 0.215)),
-    ("Nonylcyclohexane",    "CCCCCCCCCC1CCCCC1",                          (0.136, 0.231), None),
+    ("Nonylcyclohexane",    "CCCCCCCCCC1CCCCC1",                          (0.136, 0.231), (0.128, 0.223)),
     ("4-Hexyl-1,7-diphenylheptane", "CCCCCCC(CCCc1ccccc1)CCCc1ccccc1",    (0.167, 0.186), (0.158, 0.174)),
     ("2-(1-Propylheptyl)naphthalene", "CCCCCCC(CCC)c1ccc2ccccc2c1",       (0.210, 0.225), (0.199, 0.215)),
     ("Decyl stearate",      "CCCCCCCCCCCCCCCCCC(=O)OCCCCCCCCCC",          (0.160, 0.251), (0.154, 0.237)),

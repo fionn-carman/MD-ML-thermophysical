@@ -64,14 +64,17 @@ def kap_curve(key, src, T="313.15"):
 
 def main():
     """kappa vs trajectory length, 2x4 grid, (a)-(h): 40 C blue, 100 C red, dashed
-    experimental lines in matching colors; new molecules have 40 C MD only."""
+    experimental lines in matching colors; MD curves drawn for every temperature
+    whose results exist on disk."""
     C40, C100 = "#0072B2", "#D55E00"
     fig, axs = plt.subplots(2, 4, figsize=(16, 7)); axs = axs.ravel()
     for i, (ax, (key, disp, smi, src, grp, exp40, exp100)) in enumerate(zip(axs, MOLS)):
         cc = kap_curve(key, src, "313.15")
         ax.errorbar([c[0] for c in cc], [c[1] for c in cc], yerr=[c[2] for c in cc],
                     fmt="o-", color=C40, lw=1.8, ms=6, capsize=3, zorder=5, label="MD 40 °C")
-        if src == "orig":
+        has100 = (os.path.exists(os.path.join(ORIG, f"acf_{key}_T373.15.npz")) if src == "orig"
+                  else os.path.isdir(os.path.join(PIPE, "results", key, "T373.15K")))
+        if has100:
             cc = kap_curve(key, src, "373.15")
             ax.errorbar([c[0] for c in cc], [c[1] for c in cc], yerr=[c[2] for c in cc],
                         fmt="o-", color=C100, lw=1.8, ms=6, capsize=3, zorder=5, label="MD 100 °C")

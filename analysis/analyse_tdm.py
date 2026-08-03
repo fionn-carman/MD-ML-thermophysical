@@ -126,6 +126,9 @@ def main():
     rows = []; conv = {}
     for mol in MOLS:
         d = os.path.join(ROOT, "results", mol, f"T{T:.2f}K")
+        if not os.path.isdir(d):
+            print(f"[skip] {mol}: no results at {d}")
+            continue
         s = np.load(os.path.join(d, "acf_stress.npz"))
         f = np.load(os.path.join(d, "acf_heatflux.npz"))
         dens = json.load(open(os.path.join(d, "density.json")))
@@ -155,6 +158,8 @@ def main():
 
     print("\nViscosity convergence eta_inf(L) [mPa.s]:")
     for mol in MOLS:
+        if mol not in conv:
+            continue
         print(f"  {mol:<34} " + " ".join(f"{L}ns:{v:5.2f}" for L, v in conv[mol]))
 
     out = os.path.join(os.path.dirname(__file__), f"results_{TAG}.json")
