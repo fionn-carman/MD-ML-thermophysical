@@ -30,6 +30,12 @@ Within each fold, the models hold out `fold` for testing and split the remaining
 molecules 85/15 into training and validation with a seeded draw, so both levels of the
 nested split follow from the `fold` column alone.
 
+One molecule (`mol_00305`, bis(2-ethylhexyl) sebacate) had its viscosity and density
+labels recovered from NIST WTT after training. Its predictions come from the fold-4
+models, which never saw it, so they are genuine out-of-fold values; the models for the
+other folds were not retrained, so their training sets omit this single molecule. See
+`ML/data/dataset.report.json`.
+
 ## MD
 
 Green–Kubo transport properties for eight representative molecules with the LOPLS-AA
