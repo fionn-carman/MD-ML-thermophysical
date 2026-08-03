@@ -20,15 +20,15 @@ TARGETS=(viscosity_40c viscosity_100c density_40c density_100c thermal_conductiv
 case "$MODEL" in
   gat_3d_graph|mpnn_3d_graph)
     for TARGET in "${TARGETS[@]}"; do
-      python -m thermo_ml_benchmark.run_heavy_benchmark --data "$DATA" --splits "$SPLITS" --output "$OUTPUT/$MODEL/$TARGET" --experiment "$MODEL" --target "$TARGET" --trials "$TRIALS" "$@"
+      python -m thermo_ml_benchmark.train_graph --data "$DATA" --splits "$SPLITS" --output "$OUTPUT/$MODEL/$TARGET" --experiment "$MODEL" --target "$TARGET" --trials "$TRIALS" "$@"
     done
     ;;
   chemberta_embeddings|chemberta_smiles)
     for TARGET in "${TARGETS[@]}"; do
-      python -m thermo_ml_benchmark.run_chemberta --data "$DATA" --splits "$SPLITS" --output "$OUTPUT/$MODEL/$TARGET" --experiment "$MODEL" --target "$TARGET" --trials "$TRIALS" "$@"
+      python -m thermo_ml_benchmark.train_chemberta --data "$DATA" --splits "$SPLITS" --output "$OUTPUT/$MODEL/$TARGET" --experiment "$MODEL" --target "$TARGET" --trials "$TRIALS" "$@"
     done
     ;;
   *)
-    python -m thermo_ml_benchmark.run_paper_benchmark --data "$DATA" --splits "$SPLITS" --descriptor-cache "$DESCRIPTOR_CACHE" --output "$OUTPUT/$MODEL" --experiments "$MODEL" --trials "$TRIALS" "$@"
+    python -m thermo_ml_benchmark.train_tabular --data "$DATA" --splits "$SPLITS" --descriptor-cache "$DESCRIPTOR_CACHE" --output "$OUTPUT/$MODEL" --experiments "$MODEL" --trials "$TRIALS" "$@"
     ;;
 esac

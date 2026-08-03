@@ -17,8 +17,8 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from thermo_ml_benchmark.constants import RANDOM_SEED, VISCOSITY_TARGETS
 from thermo_ml_benchmark.experiments import find_experiments
-from thermo_ml_benchmark.run_learning_curves import load_or_build_chemberta_cache, run_mlp_condition
-from thermo_ml_benchmark.run_paper_benchmark import read_fold_assignments, normalize_training_data, model_target, split_frames
+from thermo_ml_benchmark.chemberta_embeddings import load_or_build_chemberta_cache, run_mlp_condition
+from thermo_ml_benchmark.train_tabular import read_fold_assignments, normalize_training_data, model_target, split_frames
 
 P = Path(__file__).resolve().parents[2]   # repository ML/ directory
 
@@ -70,7 +70,7 @@ frame.groupby("target")[["rmse", "mae", "r2"]].agg(["mean", "std"]).to_csv(OUT /
 (OUT / "run_manifest.json").write_text(json.dumps({
     "experiment": experiment.__dict__,
     "protocol": "frozen ChemBERTa-77M-MTR mean-pooled embeddings + MLP head",
-    "implementation": "thermo_ml_benchmark.run_learning_curves.run_mlp_condition",
+    "implementation": "thermo_ml_benchmark.chemberta_embeddings.run_mlp_condition",
     "encoder_weights_frozen": True,
     "data": "ML/data/dataset.csv",
 }, indent=2))

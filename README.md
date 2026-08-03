@@ -44,7 +44,7 @@ See `MD/README.md`.
 conda env create -f environment.yml && conda activate mol-rl
 
 # cache the Mordred descriptors once (~20 min)
-PYTHONPATH=ML/training/src python -m thermo_ml_benchmark.prepare_descriptor_cache \
+PYTHONPATH=ML/training/src python -m thermo_ml_benchmark.build_descriptor_cache \
     --data ML/data/dataset.csv --output ML/training/descriptor_cache
 
 bash ML/training/train_xgboost_descriptors.sh          # one model, six targets

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .paper_features import build_descriptor_cache
+from .features import build_descriptor_cache
 
 
 def main() -> None:

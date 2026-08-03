@@ -5,7 +5,7 @@ from pathlib import Path
 from sklearn.model_selection import ParameterSampler
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 import joblib
-from thermo_ml_benchmark.run_paper_benchmark import read_fold_assignments, split_frames, normalize_training_data, model_target, static_estimator
+from thermo_ml_benchmark.train_tabular import read_fold_assignments, split_frames, normalize_training_data, model_target, static_estimator
 from thermo_ml_benchmark.constants import RANDOM_SEED, VISCOSITY_TARGETS
 P=Path(__file__).resolve().parents[2]   # repository ML/ directory
 OUT=Path(os.environ.get("OUTPUT", P/"results/raw"))/"xgboost_chemberta_embeddings"; (OUT/"models").mkdir(parents=True,exist_ok=True)

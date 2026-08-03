@@ -1,8 +1,8 @@
 """Precompute frozen ChemBERTa embeddings once, so parallel array tasks never race to build them.
 
-Mirrors ``prepare_descriptor_cache``: run this in the HPC setup step before submitting the
+Mirrors ``build_descriptor_cache``: run this in the HPC setup step before submitting the
 learning-curve array.  The cache is a canonical_smiles-indexed pickle reused read-only by every
-``run_learning_curves`` task.
+frozen-embedding ChemBERTa runs.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .run_learning_curves import load_or_build_chemberta_cache
+from .chemberta_embeddings import load_or_build_chemberta_cache
 
 
 def main() -> None:

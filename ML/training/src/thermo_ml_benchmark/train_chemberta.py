@@ -18,8 +18,8 @@ from transformers import AutoModel, AutoTokenizer
 
 from .constants import RANDOM_SEED, TARGET_COLUMNS, VISCOSITY_TARGETS
 from .experiments import find_experiments
-from .io import ensure_dir, hardware_manifest, write_frame, write_json
-from .run_paper_benchmark import read_fold_assignments, model_target, normalize_training_data, split_frames
+from .outputs import ensure_dir, hardware_manifest, write_frame, write_json
+from .train_tabular import read_fold_assignments, model_target, normalize_training_data, split_frames
 
 
 MODEL_ID = "DeepChem/ChemBERTa-77M-MTR"
