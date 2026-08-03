@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """Build the two released ML artefacts from the benchmark run.
 
-  ML/data/dataset.csv          one row per molecule: identity, the six property
-                               labels, the locked outer fold, the inner train/
-                               validation role for each fold, and the viscosity
-                               label provenance.
   ML/results/predictions_<property>.csv
                                one row per molecule: identity, fold, the two
                                experimental values, and the out-of-fold prediction
@@ -26,23 +22,11 @@ PROPERTIES = {
     "viscosity": ("viscosity_40c", "viscosity_100c", "mPa_s"),
     "thermal_conductivity": ("thermal_conductivity_40c", "thermal_conductivity_100c", "W_mK"),
 }
-IDENTITY = ["molecule_id", "molecule_name", "molecule_type", "canonical_smiles", "outer_fold"]
+IDENTITY = ["molecule_id", "molecule_name", "molecule_type", "canonical_smiles", "fold"]
 
 
-def build_dataset() -> pd.DataFrame:
-    data = pd.read_csv(ROOT / "ML/data/dataset.csv")
-    roles = pd.read_csv(ROOT / "ML/data/shared_fold_assignments.csv")
-    role_columns = [c for c in roles.columns if c.startswith("role_when_test_fold_")]
-    frame = data.rename(columns={"Molecule Name": "molecule_name", "Type": "molecule_type"})
-    frame = frame.merge(roles[["molecule_id"] + role_columns], on="molecule_id", how="left")
-    ordered = IDENTITY + [
-        "density_40c", "density_100c", "viscosity_40c", "viscosity_100c",
-        "thermal_conductivity_40c", "thermal_conductivity_100c",
-        "viscosity_40c_source", "viscosity_100c_source",
-    ] + role_columns
-    frame = frame[ordered]
-    frame.to_csv(ROOT / "ML/data/dataset.csv", index=False)
-    return frame
+def load_dataset() -> pd.DataFrame:
+    return pd.read_csv(ROOT / "ML/data/dataset.csv")
 
 
 def build_predictions(dataset: pd.DataFrame) -> None:
@@ -64,4 +48,4 @@ def build_predictions(dataset: pd.DataFrame) -> None:
 
 
 if __name__ == "__main__":
-    build_predictions(build_dataset())
+    build_predictions(load_dataset())

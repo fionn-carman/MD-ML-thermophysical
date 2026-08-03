@@ -14,7 +14,7 @@ MD/               the molecular-dynamics case study
 
 | Path | Contents |
 |---|---|
-| `ML/data/dataset.csv` | The benchmark dataset: one row per molecule (1,114), with name, type, canonical SMILES, density / dynamic viscosity / thermal conductivity at 40 and 100 °C, the viscosity label provenance, the locked outer fold, and the inner train/validation role for each fold. |
+| `ML/data/dataset.csv` | The benchmark dataset: one row per molecule (835), with name, type, canonical SMILES, density / dynamic viscosity / thermal conductivity at 40 and 100 °C, the viscosity label provenance, and `fold`, the locked cross-validation fold that holds the molecule out for testing. |
 | `ML/data/dataset.report.json` | Machine-readable build report: label counts, viscosity source-method counts, value ranges, and the deduplication and unit-conversion policy. |
 | `ML/training/` | One `train_<model>.sh` per model–representation combination (26), the shared runner, and the benchmark source code. See `ML/training/README.md`. |
 | `ML/results/predictions_<property>.csv` | One file per property. Every molecule with a label: identity, fold, both experimental values, and the out-of-fold prediction of all 26 models at both temperatures. |
@@ -22,7 +22,13 @@ MD/               the molecular-dynamics case study
 
 All viscosities are dynamic (mPa s); kinematic source values were converted with
 μ = ν·ρ before deduplication. Predictions are out-of-fold: each molecule is scored only
-by the fold model that never saw it in training.
+by the fold model that never saw it in training. Deduplicating the source entries gives
+1,114 unique molecules, of which 279 retain no usable label after unit conversion and
+conflict screening; the 835 labelled molecules are released here.
+
+Within each fold, the models hold out `fold` for testing and split the remaining
+molecules 85/15 into training and validation with a seeded draw, so both levels of the
+nested split follow from the `fold` column alone.
 
 ## MD
 

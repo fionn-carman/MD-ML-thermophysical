@@ -45,21 +45,36 @@ def model_target(frame: pd.DataFrame, target: str) -> np.ndarray:
     return values
 
 
-def read_fold_assignments(path) -> pd.DataFrame:
-    """Load the locked outer folds and inner train/validation roles.
+def read_fold_assignments(path, validation_fraction: float = 0.15, seed: int = RANDOM_SEED) -> pd.DataFrame:
+    """Build the nested-split role table from the released dataset.
 
-    Accepts the released dataset (ML/data/dataset.csv), which carries the
-    role_when_test_fold_N columns alongside the labels, or a directory holding a
-    legacy shared_fold_assignments.csv.
+    ML/data/dataset.csv carries one `fold` column: the locked outer fold that holds each
+    molecule out for testing. Within a given test fold the remaining molecules are split
+    into training and validation by a seeded draw, so the inner split is reproducible
+    from the dataset alone. A legacy directory holding shared_fold_assignments.csv with
+    explicit role_when_test_fold_N columns is also accepted, and takes precedence.
     """
     candidate = Path(path)
     if candidate.is_dir():
         candidate = candidate / "shared_fold_assignments.csv"
     frame = pd.read_csv(candidate)
     roles = [c for c in frame.columns if c.startswith("role_when_test_fold_")]
-    if not roles:
-        raise ValueError(f"{candidate} has no role_when_test_fold_* columns")
-    return frame[["molecule_id"] + roles]
+    if roles:
+        return frame[["molecule_id"] + roles]
+    if "fold" not in frame.columns:
+        raise ValueError(f"{candidate} has neither a 'fold' column nor role_when_test_fold_* columns")
+    folds = sorted(frame["fold"].dropna().unique())
+    table = frame[["molecule_id", "fold"]].copy()
+    for fold in folds:
+        rng = np.random.default_rng(seed + int(fold))
+        held_out = table["fold"] == fold
+        others = table.index[~held_out]
+        picked = rng.choice(others, size=int(round(validation_fraction * len(others))), replace=False)
+        column = pd.Series("train", index=table.index)
+        column[held_out] = "test"
+        column[picked] = "validation"
+        table[f"role_when_test_fold_{int(fold)}"] = column
+    return table.drop(columns=["fold"])
 
 
 def normalize_training_data(data: pd.DataFrame, assignments: pd.DataFrame) -> pd.DataFrame:

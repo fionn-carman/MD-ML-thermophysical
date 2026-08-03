@@ -23,9 +23,11 @@ out-of-fold `predictions.csv`, the selected hyperparameters, and the fitted mode
 `scripts/build_release_files.py` collapses those runs into the published
 `ML/results/predictions_<property>.csv` tables.
 
-`ML/data/dataset.csv` is the only input: it carries the labels, the locked `outer_fold`,
-and the `role_when_test_fold_N` columns that define each fold's inner train/validation
-split. Override any default with an environment variable:
+`ML/data/dataset.csv` is the only input: it carries the labels and the locked `fold`
+that holds each molecule out for testing. Within a fold, the remaining molecules are
+split 85/15 into training and validation by a seeded draw (`read_fold_assignments` in
+`run_paper_benchmark.py`), so the nested split is reproducible from the dataset alone.
+Override any default with an environment variable:
 
 ```bash
 DATA=/path/to/dataset.csv OUTPUT=/path/to/results TRIALS=25 bash ML/training/train_svm_descriptors.sh

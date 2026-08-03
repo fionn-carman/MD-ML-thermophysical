@@ -1,6 +1,6 @@
 {
   "conflict_rtol": 0.02,
-  "molecules": 1114,
+  "molecules": 835,
   "labels": {
     "viscosity_40c": 799,
     "viscosity_100c": 804,
@@ -54,5 +54,6 @@
   "note": "density/TC labels and folds unchanged from canonical_molecules.csv; viscosity rebuilt dynamic-only (dynamic rows verbatim from original table, kinematic rows converted via nu*rho) with conversion before deduplication",
   "post_patches": [
     "mol_00305 bis(2-ethylhexyl) sebacate: viscosity and density labels added from NIST WTT (kv 11.616/3.141 cSt x rho 0.89925/0.85654 g cm-3); outer fold 4 unchanged, so the existing fold-4 models supply its out-of-fold predictions"
-  ]
+  ],
+  "molecules_note": "1,114 unique molecules result from deduplicating the source entries; 279 of them retain no usable label after unit conversion and conflict screening and are not released, leaving 835 labelled molecules"
 }
