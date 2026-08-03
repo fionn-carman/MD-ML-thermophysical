@@ -161,7 +161,7 @@ mol_00158,CC(CCOC(=O)CCc1ccccc1)CC(C)(C)C,,,,,,,"3-phenyl-propionic acid 3,5,5-t
 mol_00159,CC(CCOCCCCOCCC(C)CC(C)(C)C)CC(C)(C)C,19.0,5.3,1.007,0.962,0.138,0.129,"1,4-bis(3,5,5-trimethylhexyloxy)butane",Ether,PPDS 9,VDNSExpansion,TransportPolynomial,3,PPDS 9,PPDS 9
 mol_00160,CC(CCOCCCc1ccccc1)COCCCc1ccccc1,,,,,,,"1,4-bis-(3-phenyl-propoxy)-2-methyl-butane",Aromatic Ester,Experimental,,,4,,
 mol_00161,CC(CCc1ccccc1)c1ccccc1,,,,,0.153,0.145,"1,3-diphenylbutane",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,1,,
-mol_00162,CC(Cc1ccccc1)Cc1ccccc1,5.38748,1.41401,0.994,0.949,0.153,0.145,"1,3-diphenyl-2-methylpropane",Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
+mol_00162,CC(Cc1ccccc1)Cc1ccccc1,,,0.994,0.949,0.153,0.145,"1,3-diphenyl-2-methylpropane",Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,4,,
 mol_00163,CC(Cc1ccccc1)c1ccccc1,4.14,1.28,0.963,0.916,0.152,0.144,"1,2-diphenylpropane",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,1,Experimental,Experimental
 mol_00164,CC(c1ccccc1)C1CCCCC1,3.91,1.23,0.921,0.879,0.135,0.128,1-cyclohexyl-1-phenylethane,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
 mol_00165,CC(c1ccccc1)c1ccccc1,3.78,1.16,0.985,0.945,0.151,0.143,"1,1-diphenylethane",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,3,Experimental,Experimental
@@ -502,7 +502,7 @@ mol_00499,CCCCCCCCC(C)c1ccccc1,2.47032,0.8902200000000001,0.846,0.802,0.146,0.13
 mol_00500,CCCCCCCCC(CC)(CC)C(=O)OC(CC)(CC)CC,24.0,5.5,0.974,0.929,0.125,0.117,"1,1-diethylpropyl 2,2-diethyldecanoate",Ester,PPDS 9,VDNSExpansion,TransportPolynomial,4,PPDS 9,PPDS 9
 mol_00501,CCCCCCCCC(CC)(CCCC)CCCCC,7.5,2.3,0.79,0.755,0.123,0.115,6-butyl-6-ethyltetradecane,Paraffin,PPDS 9,VDNSExpansion,TransportPolynomial,2,PPDS 9,PPDS 9
 mol_00502,CCCCCCCCC(CCC)C(CCC)CCCCCCCC,6.5,2.2,0.905,0.867,0.136,0.128,"9,10-dipropyloctadecane",Paraffin,ViscosityL,VDNSExpansion,TransportPolynomial,1,ViscosityL,ViscosityL
-mol_00503,CCCCCCCCC(CCC)C1CCC2CCCCC2C1,14.5521,2.6617499999999996,0.855,0.819,0.127,0.12,2-(1-propylnonyl)decahydronaphthalene,Cyclic Paraffin,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
+mol_00503,CCCCCCCCC(CCC)C1CCC2CCCCC2C1,,,0.855,0.819,0.127,0.12,2-(1-propylnonyl)decahydronaphthalene,Cyclic Paraffin,Experimental,VDNSExpansion,TransportPolynomial,4,,
 mol_00504,CCCCCCCCC(CCC)c1ccc2ccccc2c1,15.84594,2.69757,0.906,0.873,0.214,0.204,2-(1-propylnonyl)naphthalene,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,1,Experimental,Experimental
 mol_00505,CCCCCCCCC(CCC1CCCCC1)CCC1CCCCC1,26.9,3.96,0.854,0.817,0.129,0.122,1-cyclohexyl-3-(2-cyclohexyl-ethyl)-undecane,Cyclic Paraffin,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
 mol_00506,CCCCCCCCC(CCCC1CCCC1)CCCC1CCCC1,,2.8,0.845,0.806,0.137,0.133,1-cyclopentyl-4-(3-cyclopentylpropyl)dodecane,Cyclic Paraffin,ViscosityL,VDNSExpansion,TransportPolynomial,2,,mixed:Experimental+ViscosityL
@@ -560,7 +560,7 @@ mol_00557,CCCCCCCCCC1CCCCC1,2.68,1.0,0.805,0.766,0.136,0.128,1-cyclohexylnonane,
 mol_00558,CCCCCCCCCC=C(CCCCCCCCCC)CCCCCCCCCC,7.7,2.7,0.948,0.916,0.146,0.139,11-decyl-10-heneicosene,Paraffin,Experimental,VDNSExpansion,TransportPolynomial,2,Experimental,Experimental
 mol_00559,CCCCCCCCCC=C(CCCCCCCCCC)c1cc(C)ccc1C,,,,,,,"1,4-dimethyl-5-(1-decyl-1-undecenyl)benzene",Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,2,,
 mol_00560,CCCCCCCCCC=C(CCCCCCCCCC)c1cccc2ccccc12,29.92,4.47,0.893,0.864,0.22,0.206,11-(1-naphthyl)-10-henicosene,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
-mol_00561,CCCCCCCCCC=C(CCCCCCCCCC)c1ccccc1,8.695500000000001,1.9220700000000002,0.85,0.811,0.196,0.184,11-phenyl-10-heneicosene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
+mol_00561,CCCCCCCCCC=C(CCCCCCCCCC)c1ccccc1,,,0.85,0.811,0.196,0.184,11-phenyl-10-heneicosene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,4,,
 mol_00562,CCCCCCCCCCC,0.87,0.44,0.726,0.68,0.13,0.116,undecane,Paraffin,Experimental,VDNSExpansion,TransportPolynomial,3,Experimental,Experimental
 mol_00563,CCCCCCCCCCC(=O)OCC(COC(=O)CCCCC)(COC(=O)CCCCC)COC(=O)CCCCCCCCCC,,,,,,,pentaerythritol dihexanoate diundecanoate,Ester,Experimental,,,1,,
 mol_00564,CCCCCCCCCCC(C)(C)O,47.0,5.8,0.906,0.858,0.138,0.126,2-methyl-2-dodecanol,Ether,PPDS 9,VDNSExpansion,TransportPolynomial,0,PPDS 9,PPDS 9
@@ -820,7 +820,7 @@ mol_00817,CCCCCCCCCCCCCCCCCCOC(C)=O,,,,,,,acetic acid octadecyl ester,Ester,Expe
 mol_00818,CCCCCCCCCCCCCCCCCCc1c(C)cc(C)cc1C,11.88048,3.0044000000000004,0.848,0.812,0.138,0.126,"1,3,5-trimethyl-2-octadecylbenzene",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,2,Experimental,Experimental
 mol_00819,CCCCCCCCCCCCCCCCCCc1cc(C)ccc1C,11.77958,2.19504,0.842,0.807,0.15,0.137,"1,4-dimethyl-2-octadecylbenzene",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
 mol_00820,CCCCCCCCCCCCCCCCCCc1ccc(C(C)C)cc1,,,,,,,1-octadecyl-4-isopropyl-benzene,Aromatic,Experimental,,,1,,
-mol_00821,CCCCCCCCCCCCCCCCCCc1ccc(C)cc1,8.504199999999999,2.42204,0.842,0.802,0.154,0.144,1-(4-methyl-phenyl)-octadecane,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,0,Experimental,Experimental
+mol_00821,CCCCCCCCCCCCCCCCCCc1ccc(C)cc1,,,0.842,0.802,0.154,0.144,1-(4-methyl-phenyl)-octadecane,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,0,,
 mol_00822,CCCCCCCCCCCCCCCCCCc1ccc(C)cc1C,,,,,,,"1,3-dimethyl-4-octadecylbenzene",Aromatic,Experimental,,,3,,
 mol_00823,CCCCCCCCCCCCCCCCCCc1ccc(CC)cc1,,,,,,,1-ethyl-4-octadecyl-benzene,Aromatic,Experimental,,,2,,
 mol_00824,CCCCCCCCCCCCCCCCCCc1ccc2c(c1)CCCC2,23.6,4.91,0.874,0.843,0.14,0.134,"6-octadecyl-1,2,3,4-tetrahydronaphthalene",Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,3,ViscosityL,ViscosityL
@@ -914,7 +914,7 @@ mol_00911,CCCCCCCCOCCOCCOCCO,13.0,3.9,0.939,0.896,0.219,0.199,2-[2-[2-(octyloxy)
 mol_00912,CCCCCCCCc1cc(C)ccc1C,1.5,0.71,0.852,0.812,0.125,0.117,"benzene, 2,5-dimethyl-1-octyl-",Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,3,PPDS 9,PPDS 9
 mol_00913,CCCCCCCCc1cc2c(cc1C)CCC(C)C2,,,,,,,"1,2,3,4-tetrahydro-2,6-dimethyl-7-octyl-naphthalene",Aromatic,Experimental,,,0,,
 mol_00914,CCCCCCCCc1cc2c(cc1CCCC)CCCC2,12.0,3.8,0.8967,0.863,0.119,0.113,"7-butyl-6-octyl-1,2,3,4-tetrahydronaphthalene",Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,2,PPDS 9,PPDS 9
-mol_00915,CCCCCCCCc1cc2cc(C)ccc2cc1C,5.45232,2.11276,0.921,0.884,0.192,0.182,"2,6-dimethyl-3-octyl-naphthalene",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
+mol_00915,CCCCCCCCc1cc2cc(C)ccc2cc1C,,,0.921,0.884,0.192,0.182,"2,6-dimethyl-3-octyl-naphthalene",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,4,,
 mol_00916,CCCCCCCCc1ccc(C)cc1,2.014,0.85,0.844,0.804,0.137,0.128,1-methyl-4-octylbenzene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,4,ViscosityL,ViscosityL
 mol_00917,CCCCCCCCc1ccc(CCCCCCCC)cc1,6.1,2.1,0.845,0.81,0.146,0.137,"1,4-dioctylbenzene",Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,0,ViscosityL,ViscosityL
 mol_00918,CCCCCCCCc1ccc2c(c1)CCCC2,6.1,2.2,0.898,0.861,0.13,0.123,6-octyltetralin,Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,0,PPDS 9,PPDS 9
@@ -1055,7 +1055,7 @@ mol_01052,Cc1ccc(-c2cccc(C)c2C(C)C)cc1,10.0,3.0,0.953,0.915,0.18,0.171,"3,4'-dim
 mol_01053,Cc1ccc(C(=O)c2ccccc2)cc1C,6.6,2.5,1.079,1.038,0.161,0.152,"3,4-dimethylbenzophenone",Ether,PPDS 9,VDNSExpansion,TransportPolynomial,4,PPDS 9,PPDS 9
 mol_01054,Cc1ccc(C(C)C)c2ccccc12,5.0,1.6,1.006,0.962,0.183,0.173,1-methyl-3-(1-methylethyl)naphthalene,Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,3,PPDS 9,PPDS 9
 mol_01055,Cc1ccc(C(C)C)cc1C1CCCC1,,,,,,,cyclopentyl-1-methyl-4-isopropyl-benzene,Aromatic,Experimental,,,2,,
-mol_01056,Cc1ccc(C(C)c2ccccc2)cc1,4.383,1.0334100000000002,0.974,0.931,0.14,0.132,1-(4-methylphenyl)-1-phenylethane,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,2,Experimental,Experimental
+mol_01056,Cc1ccc(C(C)c2ccccc2)cc1,,,0.974,0.931,0.14,0.132,1-(4-methylphenyl)-1-phenylethane,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,2,,
 mol_01057,Cc1ccc(C)c(C(C)c2ccccc2)c1,4.3,1.77,0.972,0.931,0.126,0.119,"1-(2,5-dimethylphenyl)-1-phenylethane",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,2,Experimental,Experimental
 mol_01058,Cc1ccc(C)c(CC2CCCCC2)c1,7.11183,1.54112,0.937,0.896,0.119,0.112,"2-cyclohexylmethyl-1,4-dimethyl-benzene",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,2,Experimental,Experimental
 mol_01059,Cc1ccc(C2=C(C(C)C)CCC(C)C2)cc1,8.3,2.6,0.918,0.878,0.139,0.131,1-methyl-3-(4-methylphenyl)-4-(1-methylethyl)-3-cyclohexene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,0,ViscosityL,ViscosityL
@@ -1073,18 +1073,18 @@ mol_01070,Cc1cccc2ccccc12,2.08,0.864,1.004,0.96,0.191,0.18,1-Methyl Napthalene,A
 mol_01071,Cc1ccccc1-c1ccccc1,3.16,1.05,0.997,0.953,0.2,0.189,"1,1'-Biphenyl, 2-methyl-",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,0,Experimental,Experimental
 mol_01072,Cc1ccccc1C(=O)c1ccccc1,5.3,2.0,1.094,1.05,0.171,0.162,o-methylbenzophenone,Ether,PPDS 9,VDNSExpansion,TransportPolynomial,2,PPDS 9,PPDS 9
 mol_01073,Cc1ccccc1C1CCCCC1,2.77,0.84,0.922,0.88,0.128,0.121,"toluene, p-cyclohexyl-",Aromatic,Experimental,VDNSExpansion,TransportPolynomial,1,Experimental,Experimental
-mol_01074,Cc1ccccc1Cc1ccccc1,3.20112,1.0981,0.988,0.945,,0.136,1-methyl-2-(phenylmethyl)benzene,Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,3,Experimental,mixed:Experimental+PPDS 9
+mol_01074,Cc1ccccc1Cc1ccccc1,,1.0981,0.988,0.945,,0.136,1-methyl-2-(phenylmethyl)benzene,Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,3,,mixed:Experimental+PPDS 9
 mol_01075,Cc1ccccc1Cc1ccccc1C,2.2,0.89,0.967,0.925,0.132,0.124,di-o-tolylmethane,Aromatic,PPDS 9,VDNSExpansion,TransportPolynomial,4,PPDS 9,PPDS 9
 mol_01076,O=C(CCCCC(=O)OC1CCCCC1)OC1CCCCC1,27.0,7.3,1.22,1.17,0.167,0.157,dicyclohexyl hexanedioate,Ester,PPDS 9,VDNSExpansion,TransportPolynomial,4,PPDS 9,PPDS 9
 mol_01077,O=C(c1ccccc1)c1ccccc1,7.58,1.58,1.085,1.045,0.184,0.174,benzophenone,Aromatic Ester,PPDS 9,VDNSExpansion,TransportPolynomial,0,PPDS 9,PPDS 9
 mol_01078,OCCOCCOCCOCCOCCO,27.5,4.8,,,0.186,0.182,pentaethylene glycol,Ether,PPDS 9,VDNSExpansion,TransportPolynomial,3,PPDS 9,PPDS 9
-mol_01079,OCCOCCOCCOCCOCCOCCO,39.70399999999999,6.8771,1.4,1.34,0.186,0.18,"3,6,9,12,15-pentaoxaheptadecane-1,17-diol",Ester,Experimental,VDNSExpansion,TransportPolynomial,2,Experimental,mixed:Experimental+ViscosityL
+mol_01079,OCCOCCOCCOCCOCCOCCO,,6.8771,1.4,1.34,0.186,0.18,"3,6,9,12,15-pentaoxaheptadecane-1,17-diol",Ester,Experimental,VDNSExpansion,TransportPolynomial,2,,mixed:Experimental+ViscosityL
 mol_01080,Oc1ccccc1Cc1ccccc1,29.0,6.4,1.111,1.065,0.175,0.165,2-(phenylmethyl)phenol,Ether,PPDS 9,VDNSExpansion,TransportPolynomial,3,PPDS 9,PPDS 9
 mol_01081,c1cc2c(cc1C1CCCC1)CCC2,5.721299999999999,1.3145999999999998,0.978,0.939,0.119,0.113,5-cyclopentylindan,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,2,Experimental,Experimental
 mol_01082,c1cc2c(cc1C1CCCCC1)CCC2,7.77,1.65,,,,,5-cyclohexyl-indan,Aromatic,Experimental,,,3,Experimental,Experimental
 mol_01083,c1cc2c(cc1CCC1CCCCC1)CCCC2,17.0,4.8,0.959,0.921,0.124,0.118,"6-(2-cyclohexylethyl)-1,2,3,4-tetrahydronaphthalene",Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,4,ViscosityL,ViscosityL
 mol_01084,c1ccc(C2CCC3CCCCC3C2)cc1,8.9,2.8,0.971,0.931,0.136,0.129,decahydro-2-phenylnaphthalene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,2,ViscosityL,ViscosityL
-mol_01085,c1ccc(C2CCCC2)c(C2CCCC2)c1,16.422,,0.966,,0.128,0.121,Dicyclopentylbenzene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,3,ViscosityL,
+mol_01085,c1ccc(C2CCCC2)c(C2CCCC2)c1,,,0.966,,0.128,0.121,Dicyclopentylbenzene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,3,,
 mol_01086,c1ccc(C2CCCC2)cc1,1.306,0.65,0.933,0.885,0.139,0.13,cyclopentylbenzene,Aromatic,Experimental,VDNSExpansion,TransportPolynomial,4,Experimental,Experimental
 mol_01087,c1ccc(C2CCCCC2)cc1,,,0.928,0.883,0.139,0.131,Cyclohexylbenzene,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,0,,
 mol_01088,c1ccc(CCC(CCCC2CCCC2)CCC2CCCCC2)cc1,25.3,4.16,0.911,0.874,0.155,0.146,1-cyclohexyl-6-cyclopentyl-3-phenylethylhexane,Aromatic,ViscosityL,VDNSExpansion,TransportPolynomial,2,ViscosityL,ViscosityL

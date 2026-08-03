@@ -2,8 +2,8 @@
   "conflict_rtol": 0.02,
   "molecules": 1114,
   "labels": {
-    "viscosity_40c": 807,
-    "viscosity_100c": 809,
+    "viscosity_40c": 798,
+    "viscosity_100c": 803,
     "density_40c": 769,
     "density_100c": 768,
     "thermal_conductivity_40c": 784,
@@ -13,29 +13,27 @@
     "viscosity_40c": {
       "single": 796,
       "conflict": 31,
-      "missing": 276,
-      "median_within_tolerance": 2,
-      "canonical_density_fallback_single": 9
+      "missing": 285,
+      "median_within_tolerance": 2
     },
     "viscosity_100c": {
       "single": 795,
       "median_within_tolerance": 8,
-      "missing": 278,
-      "conflict": 27,
-      "canonical_density_fallback_single": 6
+      "missing": 284,
+      "conflict": 27
     }
   },
   "viscosity_source_counts": {
     "viscosity_40c": {
-      "Experimental": 453,
+      "Experimental": 445,
       "PPDS 9": 207,
-      "ViscosityL": 142,
+      "ViscosityL": 141,
       "REFPROP": 2,
       "mixed:Experimental+ViscosityL": 2,
       "mixed:Experimental+PPDS 9": 1
     },
     "viscosity_100c": {
-      "Experimental": 451,
+      "Experimental": 445,
       "PPDS 9": 208,
       "ViscosityL": 140,
       "mixed:Experimental+ViscosityL": 5,
@@ -53,116 +51,5 @@
       22.0
     ]
   },
-  "canonical_density_fallback": {
-    "viscosity_40c": [
-      {
-        "canonical_smiles": "CC(Cc1ccccc1)Cc1ccccc1",
-        "nu_cst": 5.42,
-        "rho_g_cm3": 0.994,
-        "mu_mpa_s": 5.38748,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCC(CCC)C1CCC2CCCCC2C1",
-        "nu_cst": 17.02,
-        "rho_g_cm3": 0.855,
-        "mu_mpa_s": 14.5521,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCCC=C(CCCCCCCCCC)c1ccccc1",
-        "nu_cst": 10.23,
-        "rho_g_cm3": 0.85,
-        "mu_mpa_s": 8.695500000000001,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCCCCCCCCCCCc1ccc(C)cc1",
-        "nu_cst": 10.1,
-        "rho_g_cm3": 0.842,
-        "mu_mpa_s": 8.504199999999999,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCc1cc2cc(C)ccc2cc1C",
-        "nu_cst": 5.92,
-        "rho_g_cm3": 0.921,
-        "mu_mpa_s": 5.45232,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "Cc1ccc(C(C)c2ccccc2)cc1",
-        "nu_cst": 4.5,
-        "rho_g_cm3": 0.974,
-        "mu_mpa_s": 4.383,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "Cc1ccccc1Cc1ccccc1",
-        "nu_cst": 3.24,
-        "rho_g_cm3": 0.988,
-        "mu_mpa_s": 3.20112,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "OCCOCCOCCOCCOCCOCCO",
-        "nu_cst": 28.36,
-        "rho_g_cm3": 1.4,
-        "mu_mpa_s": 39.70399999999999,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "c1ccc(C2CCCC2)c(C2CCCC2)c1",
-        "nu_cst": 17.0,
-        "rho_g_cm3": 0.966,
-        "mu_mpa_s": 16.422,
-        "source": "ViscosityL"
-      }
-    ],
-    "viscosity_100c": [
-      {
-        "canonical_smiles": "CC(Cc1ccccc1)Cc1ccccc1",
-        "nu_cst": 1.49,
-        "rho_g_cm3": 0.949,
-        "mu_mpa_s": 1.41401,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCC(CCC)C1CCC2CCCCC2C1",
-        "nu_cst": 3.25,
-        "rho_g_cm3": 0.819,
-        "mu_mpa_s": 2.6617499999999996,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCCC=C(CCCCCCCCCC)c1ccccc1",
-        "nu_cst": 2.37,
-        "rho_g_cm3": 0.811,
-        "mu_mpa_s": 1.9220700000000002,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCCCCCCCCCCCc1ccc(C)cc1",
-        "nu_cst": 3.02,
-        "rho_g_cm3": 0.802,
-        "mu_mpa_s": 2.42204,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "CCCCCCCCc1cc2cc(C)ccc2cc1C",
-        "nu_cst": 2.39,
-        "rho_g_cm3": 0.884,
-        "mu_mpa_s": 2.11276,
-        "source": "Experimental"
-      },
-      {
-        "canonical_smiles": "Cc1ccc(C(C)c2ccccc2)cc1",
-        "nu_cst": 1.11,
-        "rho_g_cm3": 0.931,
-        "mu_mpa_s": 1.0334100000000002,
-        "source": "Experimental"
-      }
-    ]
-  },
-  "note": "density/TC labels and folds unchanged from canonical_molecules.csv; viscosity rebuilt dynamic-only (dynamic rows verbatim from original table, kinematic rows converted via nu*rho) with conversion before deduplication; kinematic molecules without a same-source density are converted with the molecule's canonical density label at the matching temperature where one exists"
+  "note": "density/TC labels and folds unchanged from canonical_molecules.csv; viscosity rebuilt dynamic-only (dynamic rows verbatim from original table, kinematic rows converted via nu*rho) with conversion before deduplication"
 }
