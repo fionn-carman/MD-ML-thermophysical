@@ -15,18 +15,17 @@ command line, so the decks run unchanged under any scheduler (or none).
 ## 1. Build a simulation box from SMILES
 
 ```
-./builder/build_boxes.sh                       # wraps smiles2loplsaa.py + Packmol
-python builder/smiles2loplsaa.py --smiles "CCCCCCCCCC1CCCCC1" \
-       --name cyclohexylnonane --target-atoms 15000 --outdir systems/cyclohexylnonane
+python builder/smiles2loplsaa.py -smiles "CCCCCCCCCC1CCCCC1" \
+    --target-atoms 15000 --density 0.45 --out systems/cyclohexylnonane
 ```
 
 `smiles2loplsaa.py` assigns strict L-OPLS-AA parameters (alkanes including rings,
 alkenes, esters, dialkyl ethers, aromatics including fused rings); unsupported
 chemistry raises a named `ParameterError` rather than guessing. Each system directory
 receives the LAMMPS data file, an `in.settings` include with the force-field styles,
-and a `metadata.json`. Before trusting a new box, check
-`net_charge_per_molecule ≈ 0` in the metadata and run a 0-step `read_data` in LAMMPS.
-See `builder/PACKMOL_NOTE.md` for the packing step.
+and a `metadata.json`. Boxes are packed dilute (0.45 g/cm³) so Packmol can place
+long molecules; equilibration compresses them to the true density. Full flag
+reference and sanity checks: `builder/README.md`.
 
 ## 2. Equilibrate
 
