@@ -8,3 +8,4 @@ __pycache__/
 results/**/models/
 *.joblib
 *.pt
+.pytest_cache/
