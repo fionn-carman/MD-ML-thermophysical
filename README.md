@@ -4,21 +4,52 @@ Reproducibility package for *Machine Learning and Molecular Dynamics for the
 Thermophysical Properties of Lubricant-Relevant Organic Liquids*
 (Ogbomo, Carman, Dini, Ewen).
 
-It contains everything needed to reproduce the ML benchmark, including the full labelled
-dataset (published with permission), the fixed cross-validation folds and out-of-fold predictions used for
-every result in the paper, and the SMILES-to-LAMMPS system builder and generic LAMMPS
-input decks used for the eight-molecule Green–Kubo benchmark.
+```
+environment.yml   conda environment for everything below
+ML/               the machine-learning benchmark
+MD/               the molecular-dynamics case study
+```
 
-## Layout
+## ML
 
-| Directory | Contents |
+| Path | Contents |
 |---|---|
-| `ml/` | Training and feature-generation code for all 25 model–representation combinations (`ml/src/thermo_ml_benchmark/`), benchmark runners (`ml/scripts/`), and the HPC launch scripts used for training (`ml/training/`). |
-| `data/` | `canonical_molecules_dynamic.csv`: the canonical benchmark dataset, one row per deduplicated molecule with the six property labels, the fixed molecule-level outer-fold assignment, and per-label viscosity source classes (`viscosity_40c_source`, `viscosity_100c_source`). `data/source/` holds the raw compiled tables it is built from. All viscosities are dynamic (mPa s); kinematic source values were converted via mu = nu * rho before deduplication (`ml/scripts/build_dynamic_viscosity_dataset.py`), with unresolvable duplicate conflicts listed in `canonical_molecules_dynamic.conflicts.csv` and build counts in the `.report.json`. |
-| `results/` | `master_results.csv` (per-model, per-target RMSE, between-fold std, MAE, R² under the locked-fold protocol), paper-vs-reproduction comparison tables, per-model artifacts, learning-curve summaries, the full out-of-fold prediction matrices for all 25 models (`oof_predictions/`, one file per property), and the out-of-fold predictions for the eight MD benchmark molecules (`oof_preds_8mol*.json`). |
-| `md/` | SMILES→LOPLS-AA system builder and the generic LAMMPS decks for the Green–Kubo runs; usage in `md/README.md`. |
-| `analysis/` | Figure and analysis scripts that turn the MD outputs and OOF predictions into the manuscript figures and tables. |
-| `environment.yml` | Single conda environment covering the MD system builder (RDKit + Packmol) and the ML/analysis code; the exact versions for the heavy deep-learning extras are noted inside. |
+| `ML/data/dataset.csv` | The benchmark dataset: one row per molecule (1,114), with name, type, canonical SMILES, density / dynamic viscosity / thermal conductivity at 40 and 100 °C, the viscosity label provenance, the locked outer fold, and the inner train/validation role for each fold. |
+| `ML/data/dataset.report.json` | Machine-readable build report: label counts, viscosity source-method counts, value ranges, and the deduplication and unit-conversion policy. |
+| `ML/training/` | One `train_<model>.sh` per model–representation combination (26), the shared runner, and the benchmark source code. See `ML/training/README.md`. |
+| `ML/results/predictions_<property>.csv` | One file per property. Every molecule with a label: identity, fold, both experimental values, and the out-of-fold prediction of all 26 models at both temperatures. |
+| `ML/results/model_performance.csv` | Test RMSE, between-fold standard deviation and R² for each of the 26 models on each of the 6 targets, plus the overall rank used in the paper. |
+
+All viscosities are dynamic (mPa s); kinematic source values were converted with
+μ = ν·ρ before deduplication. Predictions are out-of-fold: each molecule is scored only
+by the fold model that never saw it in training.
+
+## MD
+
+Green–Kubo transport properties for eight representative molecules with the LOPLS-AA
+force field. `MD/builder/` turns a SMILES string into a LAMMPS data file,
+`MD/lammps/` holds the generic equilibration, production and continuation decks, and
+`MD/analysis/` post-processes the trajectories into the manuscript figures and tables.
+See `MD/README.md`.
+
+## Reproducing the ML benchmark
+
+```bash
+conda env create -f environment.yml && conda activate mol-rl
+
+# cache the Mordred descriptors once (~20 min)
+PYTHONPATH=ML/training/src python -m thermo_ml_benchmark.prepare_descriptor_cache \
+    --data ML/data/dataset.csv --output ML/training/descriptor_cache
+
+bash ML/training/train_xgboost_descriptors.sh          # one model, six targets
+python ML/training/scripts/build_release_files.py      # rebuild the results tables
+```
+
+Every run reads the folds from `ML/data/dataset.csv`, so results are comparable across
+models by construction. Fitted model files are written next to each run's predictions
+under `ML/results/raw/`; they are not distributed here (the full set is several
+gigabytes), and the released out-of-fold predictions reproduce every number in the paper
+without them.
 
 ## Differences from the originally submitted implementation
 
@@ -27,43 +58,14 @@ bit-for-bit rerun of the originally submitted scripts. Known differences, all di
 in the revised manuscript:
 
 - Viscosity labels are rebuilt dynamic-only (kinematic source values converted via
-  mu = nu * rho before deduplication); the originally submitted dataset mixed units.
+  μ = ν·ρ before deduplication); the originally submitted dataset mixed units.
 - The locked five-fold molecule-level splits and validation-only random search replace
   the original per-model split and tuning choices.
-- The Mordred/RDKit descriptor set is re-derived with the pinned environment; the
-  per-fold feature cache records the exact fitted columns.
+- The Mordred/RDKit descriptor set is re-derived with the pinned environment.
 - The graph models use the 3D-augmented features described in the SI (bond lengths and
   MMFF94 partial charges from ETKDG conformers).
 - The ChemBERTa checkpoint is `DeepChem/ChemBERTa-77M-MTR`.
 - The out-of-distribution analysis is a new training-only-fitted workflow, not the
   original RFE-based analysis.
 
-## Reproducing the ML benchmark
-
-1. Install the environment: `conda env create -f environment/mol-rl-hpc-lock.yml` for the
-   exact training versions, or `pip install -e ml/` (add `[heavy]` for the
-   torch/transformer models) for a ranged install.
-2. The full labelled dataset ships with the repository (published with permission —
-   see LICENSING.md): `data/canonical_molecules_dynamic.csv`, rebuilt from the source
-   tables in `data/source/` by `ml/scripts/build_dynamic_viscosity_dataset.py`.
-3. Run the locked-fold benchmark:
-   `ml/scripts/run_table_s5.sh <data.csv> <splits.csv> <descriptor_cache> <output_dir>`
-   (per-model HPC launchers in `ml/training/`). The outer-fold assignment embedded in
-   the dataset is used by every run.
-4. Aggregate with `ml/scripts/build_comparison_csv.py`; the reference output is
-   `results/master_results.csv`.
-
-## Reproducing the MD benchmark
-
-1. Build a molecule box from SMILES (local, needs RDKit + Packmol):
-   `md/tdm_pipeline/tools/build_boxes.sh` — or use the pre-built boxes in
-   `md/tdm_pipeline/molecules/`.
-2. Configure `md/tdm_pipeline/config.sh` for your cluster (see `PORTING.md`) and submit
-   with `submit_pipeline.sh`: equilibration → chained 8 ns Green–Kubo production
-   (10 replicas) → truncated-ACF analysis, per molecule and temperature.
-3. Post-process with `analysis/analyse_tdm.py` / `analyse_40C.py` (TDM double-exponential
-   viscosity fit with the σ/η = 0.4 cutoff; ACF-death window read for thermal
-   conductivity). Reference outputs are in `md/results/`.
-
-The raw stress/heat-flux autocorrelation arrays (~0.3 GB per molecule and temperature)
-are not tracked here; they are available from the corresponding authors on request.
+Licensing terms for the redistributed property data are in `LICENSING.md`.

@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-xgboost_fingerprints,viscosity_100c,0,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.05, ""max_depth"": 100, ""min_child_weight"": 1, ""n_estimators"": 2000, ""subsample"": 0.7332394879627049}",0.4008558938353016,,550,98,155
-xgboost_fingerprints,viscosity_100c,1,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.1, ""max_depth"": 20, ""min_child_weight"": 4, ""n_estimators"": 200, ""subsample"": 0.7776744583626274}",0.5610718069036885,,550,91,162
-xgboost_fingerprints,viscosity_100c,2,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.2, ""max_depth"": 100, ""min_child_weight"": 1, ""n_estimators"": 5000, ""subsample"": 0.7899337854237306}",0.47397144755030224,,541,98,164
-xgboost_fingerprints,viscosity_100c,3,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.05, ""max_depth"": 20, ""min_child_weight"": 1, ""n_estimators"": 2000, ""subsample"": 0.9864167176672831}",0.5256616331620352,,543,99,161
-xgboost_fingerprints,viscosity_100c,4,"{""colsample_bytree"": 1.0, ""learning_rate"": 0.1, ""max_depth"": 3, ""min_child_weight"": 6, ""n_estimators"": 200, ""subsample"": 0.9684335070897812}",0.5268276165253059,,542,100,161

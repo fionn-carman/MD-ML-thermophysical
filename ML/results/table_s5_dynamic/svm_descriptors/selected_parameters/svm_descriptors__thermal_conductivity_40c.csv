@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-svm_descriptors,thermal_conductivity_40c,0,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 1}",0.012390420103170933,,537,94,153
-svm_descriptors,thermal_conductivity_40c,1,"{""kernel"": ""poly"", ""epsilon"": 0.001, ""C"": 1}",0.01305336491277962,,533,95,156
-svm_descriptors,thermal_conductivity_40c,2,"{""kernel"": ""linear"", ""epsilon"": 0.01, ""C"": 0.1}",0.014462279663321993,,527,99,158
-svm_descriptors,thermal_conductivity_40c,3,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 3}",0.010910877253504068,,531,98,155
-svm_descriptors,thermal_conductivity_40c,4,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 0.1}",0.010446671251416472,,530,92,162

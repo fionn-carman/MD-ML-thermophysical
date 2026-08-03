@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-random_forest_embeddings,thermal_conductivity_40c,0,"{""n_estimators"": 200, ""min_samples_split"": 5, ""min_samples_leaf"": 2, ""max_features"": ""sqrt"", ""max_depth"": 30}",0.016185791998765447,,537,94,153
-random_forest_embeddings,thermal_conductivity_40c,1,"{""n_estimators"": 300, ""min_samples_split"": 5, ""min_samples_leaf"": 2, ""max_features"": ""sqrt"", ""max_depth"": 100}",0.01716275169558441,,533,95,156
-random_forest_embeddings,thermal_conductivity_40c,2,"{""n_estimators"": 500, ""min_samples_split"": 2, ""min_samples_leaf"": 2, ""max_features"": ""sqrt"", ""max_depth"": 30}",0.01708296711632635,,527,99,158
-random_forest_embeddings,thermal_conductivity_40c,3,"{""n_estimators"": 500, ""min_samples_split"": 5, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": 100}",0.014253357660594823,,531,98,155
-random_forest_embeddings,thermal_conductivity_40c,4,"{""n_estimators"": 1000, ""min_samples_split"": 5, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": 30}",0.013517520951835463,,530,92,162

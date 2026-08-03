@@ -1,6 +1,0 @@
-outer_fold,selected_parameters,validation_rmse
-0,"{""learning_rate"": 8.081385543373555e-05, ""batch_size"": 16}",0.3204761743545532
-1,"{""learning_rate"": 5.9887032344212863e-05, ""batch_size"": 32}",0.3630475699901581
-2,"{""learning_rate"": 9.879485664719313e-05, ""batch_size"": 16}",0.3628714382648468
-3,"{""learning_rate"": 4.846352913567117e-05, ""batch_size"": 32}",0.3607385456562042
-4,"{""learning_rate"": 6.111946518573746e-05, ""batch_size"": 8}",0.40120038390159607

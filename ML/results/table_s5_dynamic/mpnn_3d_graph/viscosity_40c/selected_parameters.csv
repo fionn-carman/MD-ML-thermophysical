@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse
-mpnn_3d_graph,viscosity_40c,0,"{""hidden"": 64, ""layers"": 5, ""heads"": 2, ""dropout"": 0.0, ""learning_rate"": 0.0001690138915682402, ""batch_size"": 8, ""optimizer"": ""adam""}",0.4723895284769213
-mpnn_3d_graph,viscosity_40c,1,"{""hidden"": 128, ""layers"": 3, ""heads"": 1, ""dropout"": 0.0, ""learning_rate"": 0.0008256494725984652, ""batch_size"": 16, ""optimizer"": ""adam""}",0.6344887289919063
-mpnn_3d_graph,viscosity_40c,2,"{""hidden"": 128, ""layers"": 3, ""heads"": 1, ""dropout"": 0.2, ""learning_rate"": 0.00021054549780483164, ""batch_size"": 16, ""optimizer"": ""adam""}",0.6476128601239394
-mpnn_3d_graph,viscosity_40c,3,"{""hidden"": 32, ""layers"": 4, ""heads"": 2, ""dropout"": 0.0, ""learning_rate"": 0.00447033180307374, ""batch_size"": 16, ""optimizer"": ""adam""}",0.6177834446283776
-mpnn_3d_graph,viscosity_40c,4,"{""hidden"": 32, ""layers"": 5, ""heads"": 2, ""dropout"": 0.0, ""learning_rate"": 0.00015317285454121167, ""batch_size"": 8, ""optimizer"": ""adam""}",0.6206306180501918

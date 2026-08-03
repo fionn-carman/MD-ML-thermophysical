@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-knn_embeddings,density_40c,0,"{""weights"": ""uniform"", ""p"": 2, ""n_neighbors"": 5, ""leaf_size"": 200, ""algorithm"": ""ball_tree""}",0.04232855108031858,,526,93,150
-knn_embeddings,density_40c,1,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 5, ""leaf_size"": 30, ""algorithm"": ""kd_tree""}",0.050431839054406964,,521,94,154
-knn_embeddings,density_40c,2,"{""weights"": ""distance"", ""p"": 1, ""n_neighbors"": 5, ""leaf_size"": 100, ""algorithm"": ""ball_tree""}",0.05088865453360072,,518,97,154
-knn_embeddings,density_40c,3,"{""weights"": ""distance"", ""p"": 3, ""n_neighbors"": 7, ""leaf_size"": 10, ""algorithm"": ""brute""}",0.04919905009232115,,520,97,152
-knn_embeddings,density_40c,4,"{""weights"": ""distance"", ""p"": 3, ""n_neighbors"": 5, ""leaf_size"": 500, ""algorithm"": ""brute""}",0.04152748466769059,,518,92,159

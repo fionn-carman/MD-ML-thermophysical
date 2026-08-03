@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-xgboost_embeddings,thermal_conductivity_100c,0,"{""colsample_bytree"": 0.9, ""learning_rate"": 0.01, ""max_depth"": 4, ""min_child_weight"": 4, ""n_estimators"": 5000, ""subsample"": 0.8091171981580088}",0.0111713724142611,,538,94,153
-xgboost_embeddings,thermal_conductivity_100c,1,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.2, ""max_depth"": 3, ""min_child_weight"": 4, ""n_estimators"": 2000, ""subsample"": 0.9901492435682904}",0.01267029137658103,,534,95,156
-xgboost_embeddings,thermal_conductivity_100c,2,"{""colsample_bytree"": 1.0, ""learning_rate"": 0.1, ""max_depth"": 5, ""min_child_weight"": 6, ""n_estimators"": 200, ""subsample"": 0.9424003995499037}",0.009095661642364439,,528,99,158
-xgboost_embeddings,thermal_conductivity_100c,3,"{""colsample_bytree"": 1.0, ""learning_rate"": 0.1, ""max_depth"": 3, ""min_child_weight"": 3, ""n_estimators"": 200, ""subsample"": 0.8326670517917897}",0.010544591586381359,,531,98,156
-xgboost_embeddings,thermal_conductivity_100c,4,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.01, ""max_depth"": 4, ""min_child_weight"": 4, ""n_estimators"": 2000, ""subsample"": 0.7127853647993562}",0.010255785123766488,,531,92,162

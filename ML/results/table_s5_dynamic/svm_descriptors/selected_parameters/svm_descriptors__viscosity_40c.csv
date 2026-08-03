@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-svm_descriptors,viscosity_40c,0,"{""kernel"": ""rbf"", ""epsilon"": 0.001, ""C"": 1}",0.38757190154191035,,546,98,154
-svm_descriptors,viscosity_40c,1,"{""kernel"": ""linear"", ""epsilon"": 0.2, ""C"": 0.01}",0.3948024020984604,,544,92,162
-svm_descriptors,viscosity_40c,2,"{""kernel"": ""rbf"", ""epsilon"": 0.1, ""C"": 3}",0.3555435355253758,,537,98,163
-svm_descriptors,viscosity_40c,3,"{""kernel"": ""rbf"", ""epsilon"": 0.1, ""C"": 3}",0.35901667910845075,,540,99,159
-svm_descriptors,viscosity_40c,4,"{""kernel"": ""rbf"", ""epsilon"": 0.2, ""C"": 5}",0.37269297344905494,,539,99,160

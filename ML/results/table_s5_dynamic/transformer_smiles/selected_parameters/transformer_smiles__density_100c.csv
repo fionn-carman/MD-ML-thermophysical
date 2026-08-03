@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-transformer_smiles,density_100c,0,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 4, ""heads"": 1}",0.03748609125614166,21,525,93,150
-transformer_smiles,density_100c,1,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""rmsprop"", ""hidden"": 16, ""layers"": 2, ""heads"": 2}",0.046514205634593964,27,520,94,154
-transformer_smiles,density_100c,2,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""rmsprop"", ""hidden"": 16, ""layers"": 2, ""heads"": 4}",0.04594273492693901,19,518,97,153
-transformer_smiles,density_100c,3,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 3, ""heads"": 1}",0.0387398861348629,38,520,96,152
-transformer_smiles,density_100c,4,"{""learning_rate"": 0.001, ""batch_size"": 8, ""optimizer"": ""adam"", ""hidden"": 16, ""layers"": 1, ""heads"": 4}",0.04286058247089386,10,517,92,159

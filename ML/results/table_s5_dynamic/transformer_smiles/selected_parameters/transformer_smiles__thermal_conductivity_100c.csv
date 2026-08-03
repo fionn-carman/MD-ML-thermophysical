@@ -1,6 +1,0 @@
-experiment,target,outer_fold,selected_parameters,validation_rmse,selected_epoch,train_n,validation_n,test_n
-transformer_smiles,thermal_conductivity_100c,0,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""rmsprop"", ""hidden"": 32, ""layers"": 2, ""heads"": 1}",0.011647014878690243,60,538,94,153
-transformer_smiles,thermal_conductivity_100c,1,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""rmsprop"", ""hidden"": 16, ""layers"": 5, ""heads"": 4}",0.014720378443598747,37,534,95,156
-transformer_smiles,thermal_conductivity_100c,2,"{""learning_rate"": 0.001, ""batch_size"": 32, ""optimizer"": ""adam"", ""hidden"": 32, ""layers"": 5, ""heads"": 2}",0.012332259677350521,59,528,99,158
-transformer_smiles,thermal_conductivity_100c,3,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 16, ""layers"": 5, ""heads"": 1}",0.01335764117538929,68,531,98,156
-transformer_smiles,thermal_conductivity_100c,4,"{""learning_rate"": 0.001, ""batch_size"": 16, ""optimizer"": ""adam"", ""hidden"": 64, ""layers"": 4, ""heads"": 1}",0.013305319473147392,70,531,92,162

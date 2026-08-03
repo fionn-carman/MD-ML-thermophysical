@@ -11,7 +11,8 @@ kappa/rho/rho100 from NIST-WTT. MD: orig4 locked reads (results_4mol_8ns_40C.jso
 results_table_reconciled.txt for 100C) + new4 from results_{40C,100C}.json
 (bootstrap eta uncertainty). ML: results/oof_8mol_benchmark_dynamic.json — the
 benchmark's locked-fold OOF predictions (viscosity from the dynamic-label retraining);
-sebacate has no labels, so all its ML values are full-model out-of-sample predictions.
+sebacate viscosity/density labels were added from NIST WTT (fold 4), so its OOF values
+come from the fold-4 models; its TC values remain full-model out-of-sample predictions.
 """
 import json, os, re
 import numpy as np
@@ -42,7 +43,7 @@ MOLS = [
     ("decyl_stearate", "Decyl stearate", "CCCCCCCCCCCCCCCCCC(=O)OCCCCCCCCCC", "orig", "esters",
      (11.18, 0.160, 0.863), (3.13, 0.154, 0.832)),
     ("bis2ethylhexyl_sebacate", "Bis(2-ethylhexyl) sebacate", "CCCCC(CC)COC(=O)CCCCCCCCC(=O)OCC(CC)CCCC", "new", "esters",
-     (10.70, 0.1775, 0.899), (2.51, 0.1672, 0.8565)),
+     (10.45, 0.1775, 0.899), (2.69, 0.1672, 0.8565)),
     ("trioxanonadecane", "7,10,13-Trioxanonadecane", "CCCCCCOCCOCCOCCCCCC", "orig", "ethers",
      (6.40, 0.195, 0.859), (2.40, 0.183, 0.820)),
     ("tetraethyleneglycol_diethyl_ether", "Tetraethylene glycol diethyl ether", "CCOCCOCCOCCOCCOCC", "new", "ethers",
@@ -86,8 +87,8 @@ def load_md(temp):
 
 def load_oof(temp):
     """Benchmark locked-fold OOF predictions (dynamic-viscosity dataset); the
-    sebacate molecule has no labels, so its values are full-model out-of-sample
-    predictions from the corresponding benchmark fold model."""
+    sebacate molecule has no thermal-conductivity labels, so its TC values are
+    full-model out-of-sample predictions from the corresponding fold-4 models."""
     raw = json.load(open(os.path.join(PIPE, "results", "oof_8mol_benchmark_dynamic.json")))
     tag = f"{temp}C"
     return {k: dict(eta=v.get(f"eta_{tag}"), kappa=v.get(f"kappa_{tag}"), rho=v.get(f"rho_{tag}"))

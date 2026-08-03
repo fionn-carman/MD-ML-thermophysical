@@ -1,1 +1,0 @@
-{"experiment": "mpnn_3d_graph", "target": "viscosity_40c", "outer_fold": 4, "selected_parameters": "{\"hidden\": 32, \"layers\": 5, \"heads\": 2, \"dropout\": 0.0, \"learning_rate\": 0.00015317285454121167, \"batch_size\": 8, \"optimizer\": \"adam\"}", "validation_rmse": 0.6206306180501918}
