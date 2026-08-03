@@ -106,6 +106,53 @@ def main() -> None:
         out[f"{target}_source"] = out["canonical_smiles"].map(sources)
         resolution_counts[target] = counts
 
+    # Fallback conversion: kinematic molecules the converted table could not resolve
+    # (no same-source density) are converted with the molecule's own canonical density
+    # label at the matching temperature, mu = nu * rho. Raw kinematic values are
+    # resolved across duplicate rows with the same policy as above. Only labels that
+    # are missing (not conflict-nulled) are eligible.
+    kinematic_rows = original["Dynamic Or Kinematic"].eq("Kinematic").to_numpy()
+    fallback_report: dict[str, list[dict[str, object]]] = {}
+    for target, (viscosity_column, density_column) in {
+        "viscosity_40c": ("Viscosity_40C", "density_40c"),
+        "viscosity_100c": ("Viscosity_100C", "density_100c"),
+    }.items():
+        raw_kinematic = pd.DataFrame({
+            "canonical_smiles": converted["canonical_smiles"],
+            "nu": pd.to_numeric(original[viscosity_column], errors="coerce"),
+            "method": converted["viscosity_method"],
+        }).loc[kinematic_rows]
+        density_labels = canonical.set_index("canonical_smiles")[density_column]
+        entries = []
+        for smiles, group in raw_kinematic.groupby("canonical_smiles"):
+            row = out.loc[out["canonical_smiles"] == smiles]
+            if len(row) != 1 or pd.notna(row[target].iloc[0]):
+                continue
+            rho = density_labels.get(smiles)
+            if pd.isna(rho):
+                continue
+            nu, how = resolve_group(group["nu"].to_numpy(dtype=float))
+            if nu is None:
+                continue
+            methods = sorted({
+                m if m in known_methods else "method_not_recovered"
+                for m in group.loc[group["nu"].notna(), "method"].fillna("method_not_recovered")
+            })
+            source = methods[0] if len(methods) == 1 else "mixed:" + "+".join(methods)
+            out.loc[row.index, target] = nu * float(rho)
+            out.loc[row.index, f"{target}_source"] = source
+            resolution_counts[target]["missing"] -= 1
+            key = f"canonical_density_fallback_{how}"
+            resolution_counts[target][key] = resolution_counts[target].get(key, 0) + 1
+            entries.append({
+                "canonical_smiles": smiles,
+                "nu_cst": float(nu),
+                "rho_g_cm3": float(rho),
+                "mu_mpa_s": float(nu * rho),
+                "source": source,
+            })
+        fallback_report[target] = entries
+
     report = {
         "conflict_rtol": CONFLICT_RTOL,
         "molecules": int(len(out)),
@@ -126,9 +173,12 @@ def main() -> None:
             target: [float(out[target].min()), float(out[target].max())]
             for target in VISCOSITY_SOURCES
         },
+        "canonical_density_fallback": fallback_report,
         "note": "density/TC labels and folds unchanged from canonical_molecules.csv; "
                 "viscosity rebuilt dynamic-only (dynamic rows verbatim from original table, "
-                "kinematic rows converted via nu*rho) with conversion before deduplication",
+                "kinematic rows converted via nu*rho) with conversion before deduplication; "
+                "kinematic molecules without a same-source density are converted with the "
+                "molecule's canonical density label at the matching temperature where one exists",
     }
 
     out.to_csv(ROOT / "data/canonical_molecules_dynamic.csv", index=False)
