@@ -7,8 +7,8 @@ Box building (SMILES -> `in.data`) runs **on your laptop**, not the HPC. It need
 
 ## Easiest: conda
 ```
-conda env create -f environment.yml
-conda activate tdm-build
+conda env create -f ../../environment.yml   # repo-root environment (thermo-ml)
+conda activate thermo-ml
 which packmol      # should print a path
 ```
 

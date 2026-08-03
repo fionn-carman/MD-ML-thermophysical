@@ -6,8 +6,8 @@ Thermophysical Properties of Lubricant-Relevant Organic Liquids*
 
 It contains everything needed to reproduce the ML benchmark, including the full labelled
 dataset (published with permission), the fixed cross-validation folds and out-of-fold predictions used for
-every result in the paper, and the complete SMILES-to-LAMMPS MD pipeline used for the
-eight-molecule Green–Kubo benchmark.
+every result in the paper, and the SMILES-to-LAMMPS system builder and generic LAMMPS
+input decks used for the eight-molecule Green–Kubo benchmark.
 
 ## Layout
 
@@ -16,10 +16,9 @@ eight-molecule Green–Kubo benchmark.
 | `ml/` | Training and feature-generation code for all 25 model–representation combinations (`ml/src/thermo_ml_benchmark/`), benchmark runners (`ml/scripts/`), and the HPC launch scripts used for training (`ml/training/`). |
 | `data/` | `canonical_molecules_dynamic.csv`: the canonical benchmark dataset, one row per deduplicated molecule with the six property labels, the fixed molecule-level outer-fold assignment, and per-label viscosity source classes (`viscosity_40c_source`, `viscosity_100c_source`). `data/source/` holds the raw compiled tables it is built from. All viscosities are dynamic (mPa s); kinematic source values were converted via mu = nu * rho before deduplication (`ml/scripts/build_dynamic_viscosity_dataset.py`), with unresolvable duplicate conflicts listed in `canonical_molecules_dynamic.conflicts.csv` and build counts in the `.report.json`. |
 | `results/` | `master_results.csv` (per-model, per-target RMSE, between-fold std, MAE, R² under the locked-fold protocol), paper-vs-reproduction comparison tables, per-model artifacts, learning-curve summaries, the full out-of-fold prediction matrices for all 25 models (`oof_predictions/`, one file per property), and the out-of-fold predictions for the eight MD benchmark molecules (`oof_preds_8mol*.json`). |
-| `md/tdm_pipeline/` | Single-submission MD pipeline: SMILES→LOPLS-AA system builder (`tools/`), LAMMPS input decks (`lammps/`), PBS submission layer (`pbs/`, `submit_pipeline.sh`, `config.sh`), truncated-ACF analysis (`analysis/`), and pre-built molecule boxes (`molecules/`). `PORTING.md` documents adapting it to another cluster or scheduler. |
-| `md/results/` | Per-molecule MD summary outputs: converged viscosity/thermal-conductivity/density values, uncertainties, and convergence-vs-trajectory-length data for both temperatures. |
+| `md/` | SMILES→LOPLS-AA system builder (`builder/`) and the three generic LAMMPS input decks (`lammps/`: equilibration, Green–Kubo production, segment continuation). All site-specific values enter via `-var`, so the decks are scheduler-agnostic; `PORTING.md` documents the full build→equilibrate→production workflow. |
 | `analysis/` | Figure and analysis scripts that turn the MD outputs and OOF predictions into the manuscript figures and tables. |
-| `environment/` | Python environment for the ML code: `pyproject.toml` (ranged install) and `mol-rl-hpc-lock.yml`, the exact `conda env export` of the environment used for every training run; plus the conda environment for the MD system builder. |
+| `environment.yml` | Single conda environment covering the MD system builder (RDKit + Packmol) and the ML/analysis code; the exact versions for the heavy deep-learning extras are noted inside. |
 
 ## Differences from the originally submitted implementation
 

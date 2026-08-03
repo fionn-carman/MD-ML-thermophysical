@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build LAMMPS boxes locally from SMILES (runs on your laptop, NOT the HPC).
-# Requires RDKit + Packmol on PATH:  conda env create -f environment.yml && conda activate tdm-build
-# Edit the build lines below, then:   bash tools/build_boxes.sh
+# Requires RDKit + Packmol on PATH:  conda env create -f ../../environment.yml && conda activate thermo-ml
+# Edit the build lines below, then:   bash md/builder/build_boxes.sh
 # Each box is packed at a dilute density (Packmol needs room for long molecules); the HPC
 # equilibration step compresses it to the correct density. Output -> molecules/<name>/.
 set -e
