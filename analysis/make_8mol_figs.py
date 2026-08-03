@@ -9,7 +9,9 @@ Merged 8-molecule figures: original 4 lubricants + 4 new pipeline molecules.
 Exp viscosities are DYNAMIC (kinematic-flagged rows converted kv x rho); diester
 kappa/rho/rho100 from NIST-WTT. MD: orig4 locked reads (results_4mol_8ns_40C.json /
 results_table_reconciled.txt for 100C) + new4 from results_{40C,100C}.json
-(bootstrap eta uncertainty). ML: oof_preds_8mol{,_100C}.json.
+(bootstrap eta uncertainty). ML: results/oof_8mol_benchmark_dynamic.json — the
+benchmark's locked-fold OOF predictions (viscosity from the dynamic-label retraining);
+sebacate has no labels, so all its ML values are full-model out-of-sample predictions.
 """
 import json, os, re
 import numpy as np
@@ -83,12 +85,13 @@ def load_md(temp):
     return md
 
 def load_oof(temp):
-    f = "oof_preds_8mol.json" if temp == 40 else "oof_preds_8mol_100C.json"
-    oof = json.load(open(os.path.join(HERE, f)))["preds"]
-    if temp == 40:  # diester kappa/rho absent from ML sets -> full-model OOS (locked values)
-        oof["bis2ethylhexyl_sebacate"]["kappa"] = 0.1678
-        oof["bis2ethylhexyl_sebacate"]["rho"] = 0.9251
-    return oof
+    """Benchmark locked-fold OOF predictions (dynamic-viscosity dataset); the
+    sebacate molecule has no labels, so its values are full-model out-of-sample
+    predictions from the corresponding benchmark fold model."""
+    raw = json.load(open(os.path.join(PIPE, "results", "oof_8mol_benchmark_dynamic.json")))
+    tag = f"{temp}C"
+    return {k: dict(eta=v.get(f"eta_{tag}"), kappa=v.get(f"kappa_{tag}"), rho=v.get(f"rho_{tag}"))
+            for k, v in raw.items()}
 
 # ============================================================================
 # BAR FIGURE — (a) rho, (b) eta, (c) kappa; % deviations on MD and ML bars
