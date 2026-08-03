@@ -35,8 +35,8 @@ nested split follow from the `fold` column alone.
 Green–Kubo transport properties for eight representative molecules with the LOPLS-AA
 force field. `MD/builder/` turns a SMILES string into a LAMMPS data file,
 `MD/lammps/` holds the generic equilibration, production and continuation decks, and
-`MD/analysis/` post-processes the trajectories into the manuscript figures and tables.
-See `MD/README.md`.
+`MD/analyse_tdm.py` turns the run output into the three properties. See
+`MD/README.md`.
 
 ## Reproducing the ML benchmark
 
