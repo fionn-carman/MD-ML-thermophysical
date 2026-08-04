@@ -1,13 +1,13 @@
 # Single environment for everything in this repository:
-#   - the SMILES-to-LAMMPS system builder (md/builder/: RDKit + Packmol)
-#   - the ML benchmark and analysis code (ml/, analysis/)
+#   - the SMILES-to-LAMMPS system builder (MD/builder/: RDKit + Packmol)
+#   - the ML benchmark code (ML/)
 #
-#   conda env create -f environment.yml   &&   conda activate thermo-ml
+#   conda env create -f environment.yml   &&   conda activate mol-rl
 #
 # The graph and transformer models additionally need the "heavy" extras
 # (exact versions used for the paper's training runs):
 #   pip install torch==2.10.0 torch-geometric==2.7.0 transformers==5.2.0
-name: thermo-ml
+name: mol-rl
 channels:
   - conda-forge
 dependencies:
