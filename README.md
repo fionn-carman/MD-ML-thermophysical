@@ -80,5 +80,3 @@ in the revised manuscript:
 - The ChemBERTa checkpoint is `DeepChem/ChemBERTa-77M-MTR`.
 - The out-of-distribution analysis is a new training-only-fitted workflow, not the
   original RFE-based analysis.
-
-Licensing terms for the redistributed property data are in `LICENSING.md`.
