@@ -4,9 +4,14 @@
 #
 #   conda env create -f environment.yml   &&   conda activate mol-rl
 #
-# The graph and transformer models additionally need the "heavy" extras
-# (exact versions used for the paper's training runs):
+# The graph (GAT, MPNN) and transformer/ChemBERTa models additionally need the deep
+# learning stack, installed as a separate step because the PyTorch Geometric wheels
+# depend on the local CUDA build. These are the exact versions used for the paper's
+# training runs; run this after activating the environment:
+#
 #   pip install torch==2.10.0 torch-geometric==2.7.0 transformers==5.2.0
+#
+# The tree, kernel and neighbour models need nothing beyond the environment below.
 name: mol-rl
 channels:
   - conda-forge

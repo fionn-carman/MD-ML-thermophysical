@@ -227,7 +227,7 @@ mol_00300,"tris(2-ethylhexyl) 1,2,4-butanetricarboxylate",Ester,CCCCC(CC)COC(=O)
 mol_00302,bis(2-ethylhexyl) adipate,Ester,CCCCC(CC)COC(=O)CCCCC(=O)OCC(CC)CCCC,1,0.909,0.87,7.01,1.98,0.171,0.168,ViscosityL,ViscosityL
 mol_00303,heptanedioic acid bis-(2-ethyl-hexyl) ester,Ester,CCCCC(CC)COC(=O)CCCCCC(=O)OCC(CC)CCCC,1,,,8.2082,2.2236,,,ViscosityL,ViscosityL
 mol_00304,nonanedioic acid bis-(2-ethyl-hexyl) ester,Ester,CCCCC(CC)COC(=O)CCCCCCCC(=O)OCC(CC)CCCC,0,,,,,0.179,0.169,,
-mol_00305,decanedioic acid bis-(2-ethyl-hexyl) ester,Ester,CCCCC(CC)COC(=O)CCCCCCCCC(=O)OCC(CC)CCCC,4,0.89925,0.85654,10.445688,2.6903921399999997,,,Experimental,Experimental
+mol_00305,decanedioic acid bis-(2-ethyl-hexyl) ester,Ester,CCCCC(CC)COC(=O)CCCCCCCCC(=O)OCC(CC)CCCC,4,0.89925,0.85654,10.445688,2.6903921399999997,0.1775117199999999,0.167185,Experimental,Experimental
 mol_00309,benzoic acid 2-ethyl-hexyl ester,Aromatic Ester,CCCCC(CC)COC(=O)c1ccccc1,1,0.95,0.904,3.62,1.16,,,Experimental,Experimental
 mol_00310,"2,5-bis(2-ethylhexyloxy)hexane",Ether,CCCCC(CC)COC(C)CCC(C)OCC(CC)CCCC,1,0.983,0.943,23.0,5.9,0.162,0.153,PPDS 9,PPDS 9
 mol_00311,2-(2-cyclohexylethoxy)-5-(2-ethylhexyloxy)hexane,Ether,CCCCC(CC)COC(C)CCC(C)OCCC1CCCCC1,2,1.044,1.003,39.0,9.6,0.167,0.157,PPDS 9,PPDS 9

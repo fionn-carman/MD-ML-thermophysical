@@ -8,7 +8,7 @@ command line. There is no scheduler code; chain the jobs however your cluster do
 
 ```
 python builder/smiles2loplsaa.py -smiles "CCCCCCCCCC1CCCCC1" \
-    --target-atoms 15000 --density 0.45 --out systems/cyclohexylnonane
+    --target-atoms 15000 --density 0.3 --out systems/cyclohexylnonane
 ```
 
 This assigns L-OPLS-AA parameters, generates a conformer with RDKit and packs the box
