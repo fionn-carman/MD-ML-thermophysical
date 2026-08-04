@@ -19,6 +19,7 @@ MD/               the molecular-dynamics case study
 | `ML/training/` | One `train_<model>.sh` per model–representation combination (26), the shared runner, and the benchmark source code. See `ML/training/README.md`. |
 | `ML/results/predictions_<property>.csv` | One file per property. Every molecule with a label: identity, fold, both experimental values, and the out-of-fold prediction of all 26 models at both temperatures. |
 | `ML/results/model_performance.csv` | Test RMSE, between-fold standard deviation and R² for each of the 26 models on each of the 6 targets, plus the overall rank used in the paper. |
+| `ML/results/ood/` | The out-of-distribution study: the 61-molecule OOD test set, the four applicability-domain signals and out-of-fold error for every training molecule, the same for the OOD molecules, the binned degradation curves, and the leave-one-family-out results. |
 
 All viscosities are dynamic (mPa s); kinematic source values were converted with
 μ = ν·ρ before deduplication. Predictions are out-of-fold: each molecule is scored only
@@ -30,8 +31,8 @@ Within each fold, the models hold out `fold` for testing and split the remaining
 molecules 85/15 into training and validation with a seeded draw, so both levels of the
 nested split follow from the `fold` column alone.
 
-One molecule (`mol_00305`, bis(2-ethylhexyl) sebacate) had its viscosity and density
-labels recovered from NIST WTT after training. Its predictions come from the fold-4
+One molecule (`mol_00305`, bis(2-ethylhexyl) sebacate) had its viscosity, density and
+thermal-conductivity labels recovered from NIST WTT after training. Its predictions come from the fold-4
 models, which never saw it, so they are genuine out-of-fold values; the models for the
 other folds were not retrained, so their training sets omit this single molecule. See
 `ML/data/dataset.report.json`.
