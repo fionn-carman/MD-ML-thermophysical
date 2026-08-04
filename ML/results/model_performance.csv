@@ -19,8 +19,8 @@ random_forest_descriptors,viscosity_100c,0.312855,0.0402398,0.807284,3
 random_forest_descriptors,viscosity_40c,0.370373,0.0169871,0.850558,3
 chemberta_embeddings,density_100c,0.0473467,0.0031889,0.751536,4
 chemberta_embeddings,density_40c,0.0511155,0.00308743,0.726462,4
-chemberta_embeddings,thermal_conductivity_100c,0.00936907,0.000539171,0.884058,4
-chemberta_embeddings,thermal_conductivity_40c,0.00948435,0.000770665,0.893344,4
+chemberta_embeddings,thermal_conductivity_100c,0.00936817,0.000537841,0.884054,4
+chemberta_embeddings,thermal_conductivity_40c,0.00947967,0.000765406,0.893429,4
 chemberta_embeddings,viscosity_100c,0.337022,0.0448287,0.775325,4
 chemberta_embeddings,viscosity_40c,0.410614,0.0503355,0.814623,4
 mlp_embeddings,density_100c,0.0514932,0.00429355,0.705532,5
