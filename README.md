@@ -60,23 +60,7 @@ python ML/training/scripts/build_release_files.py      # rebuild the results tab
 
 Every run reads the folds from `ML/data/dataset.csv`, so results are comparable across
 models by construction. Fitted model files are written next to each run's predictions
-under `ML/results/raw/`; they are not distributed here (the full set is several
-gigabytes), and the released out-of-fold predictions reproduce every number in the paper
+under `ML/results/raw/`. The fitted weights behind the published results are archived on
+Zenodo rather than here, because of their size; see the Data Availability statement in
+the paper. The released out-of-fold predictions reproduce every number in the paper
 without them.
-
-## Differences from the originally submitted implementation
-
-The revised benchmark is a re-implementation under a shared leakage-free protocol, not a
-bit-for-bit rerun of the originally submitted scripts. Known differences, all disclosed
-in the revised manuscript:
-
-- Viscosity labels are rebuilt dynamic-only (kinematic source values converted via
-  μ = ν·ρ before deduplication); the originally submitted dataset mixed units.
-- The locked five-fold molecule-level splits and validation-only random search replace
-  the original per-model split and tuning choices.
-- The Mordred/RDKit descriptor set is re-derived with the pinned environment.
-- The graph models use the 3D-augmented features described in the SI (bond lengths and
-  MMFF94 partial charges from ETKDG conformers).
-- The ChemBERTa checkpoint is `DeepChem/ChemBERTa-77M-MTR`.
-- The out-of-distribution analysis is a new training-only-fitted workflow, not the
-  original RFE-based analysis.
