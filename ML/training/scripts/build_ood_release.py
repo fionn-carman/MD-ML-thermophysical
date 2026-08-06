@@ -9,7 +9,7 @@ self-contained; ``ML/results/ood/README.md`` describes their columns and provena
 
 Five files, each backing specific figures or tables in the manuscript and SI:
 
-  ood_test_set.csv        the 61 molecules of the OOD set, with category and labels
+  ood_test_set.csv        the 40 molecules of the OOD set, with category and labels
   in_domain_signals.csv   per-molecule out-of-fold error and all four applicability
                           signals over the training molecules (both temperatures)
   ood_set_predictions.csv the same quantities for the OOD molecules
@@ -97,11 +97,15 @@ def degradation(signals: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    # The working directory also holds a "structural" category assembled during the
+    # revision but never analysed in the paper; it is excluded from the release.
     test_set = pd.read_csv(SRC / "data/ood_viscosity.csv")
+    test_set = test_set.loc[test_set.category != "structural"]
     test_set.to_csv(OUT / "ood_test_set.csv", index=False)
     signals = in_domain()
     signals.to_csv(OUT / "in_domain_signals.csv", index=False)
-    ood_set().to_csv(OUT / "ood_set_predictions.csv", index=False)
+    predictions = ood_set()
+    predictions.loc[predictions.category != "structural"].to_csv(OUT / "ood_set_predictions.csv", index=False)
     degradation(signals).to_csv(OUT / "degradation_bins.csv", index=False)
     family = pd.read_csv(SRC / "deliverables/family_split/family_split_metrics.csv")
     family.to_csv(OUT / "family_holdout.csv", index=False)

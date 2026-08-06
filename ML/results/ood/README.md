@@ -11,27 +11,15 @@ themselves, so it has no training-referenced percentile; wherever it is binned o
 (the degradation figure and `degradation_bins.csv`), its percentile is the rank of each
 molecule's `crossfold_std` within the pooled out-of-fold population.
 
-## The external test set: 40 molecules in the paper, 61 in this release
-
-The paper's out-of-distribution analysis uses **40 external molecules**: the
-`different_atom` category (21 molecules containing an element absent from training — N,
-P, S or Si) plus the `high_viscosity` category (19 molecules whose measured viscosity
-exceeds the training range). Select these with
-`category in {"different_atom", "high_viscosity"}` in `ood_test_set.csv` and
-`ood_set_predictions.csv`.
-
-`ood_test_set.csv` additionally contains 21 `structural` molecules — compounds built
-from the same elements as the training set (C, H, O) but with structural motifs rare or
-absent in training, such as tri-esters, conjugated polyenes and cyclooctatetraenes.
-These were assembled while revising the paper but are **not part of any analysis,
-figure or table in the manuscript or SI**; they are released as-is in case they are
-useful as an additional external set.
+The external test set is the paper's 40 OOD molecules: 21 in the `different_atom`
+category (containing an element absent from training — N, P, S or Si) and 19 in the
+`high_viscosity` category (measured viscosity above the training range).
 
 | File | Contents | Backs |
 |---|---|---|
-| `ood_test_set.csv` | All 61 external molecules: name, SMILES, category (`different_atom`, `high_viscosity`, `structural`) and measured viscosities. The paper's 40-molecule set is the first two categories. | The OOD-set tables in the SI |
+| `ood_test_set.csv` | The 40 OOD molecules: name, SMILES, category (`different_atom`, `high_viscosity`) and measured viscosities. | The OOD-set tables in the SI |
 | `in_domain_signals.csv` | Every training molecule at both temperatures: out-of-fold prediction, absolute error, the four signals, and training-referenced percentiles for the three distance signals. | Degradation figure, discrimination and flag tables |
-| `ood_set_predictions.csv` | The same quantities for the external molecules. | Error-against-signal figure, the two-axis domain map, per-category RMSE |
+| `ood_set_predictions.csv` | The same quantities for the OOD molecules. | Error-against-signal figure, the two-axis domain map, per-category RMSE |
 | `degradation_bins.csv` | RMSE, MAE and R² per signal-percentile bin for all four signals, including cross-fold disagreement (pooled-rank percentiles, see above). | The degradation figure |
 | `family_holdout.csv` | Leave-one-family-out RMSE against a size-matched random-split reference, with inflation factors. | The family-holdout table in the response to reviewers |
 

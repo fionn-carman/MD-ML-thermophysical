@@ -20,7 +20,7 @@ MD/               the molecular-dynamics case study
 | `ML/results/predictions_<property>.csv` | One file per property. Every molecule with a label: identity, fold, both experimental values, and the out-of-fold prediction of all 26 models at both temperatures. |
 | `ML/results/model_performance.csv` | Test RMSE, between-fold standard deviation and R² for each of the 26 models on each of the 6 targets, plus the overall rank used in the paper. |
 | `ML/results/selected_hyperparameters.csv` | The hyperparameters selected on the inner validation split for every model, target, and outer fold (26 × 6 × 5 rows), with the validation RMSE of the selected configuration. |
-| `ML/results/ood/` | The out-of-distribution study: the external test set (the paper's 40 OOD molecules plus 21 extra structural molecules not analysed in the paper — see `ML/results/ood/README.md`), the four applicability-domain signals and out-of-fold error for every training molecule, the same for the OOD molecules, the binned degradation curves, and the leave-one-family-out results. |
+| `ML/results/ood/` | The out-of-distribution study: the paper's 40-molecule OOD test set, the four applicability-domain signals and out-of-fold error for every training molecule, the same for the OOD molecules, the binned degradation curves, and the leave-one-family-out results. |
 
 All viscosities are dynamic (mPa s); kinematic source values were converted with
 μ = ν·ρ before deduplication. Predictions are out-of-fold: each molecule is scored only
