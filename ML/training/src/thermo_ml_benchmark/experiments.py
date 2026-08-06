@@ -1,7 +1,8 @@
-"""The exact 25 model/representation pairs reported in Table S5.
+"""The 26 model/representation pairs benchmarked in the revised manuscript (Table S5).
 
 The identifiers deliberately match the manuscript rather than forming a convenient Cartesian
-product.  They are the experiment contract for the rebuttal rerun.
+product.  They are the experiment contract for the rebuttal rerun: the 25 pairs of the
+original submission plus XGBoost on frozen ChemBERTa embeddings, added in revision.
 """
 from __future__ import annotations
 
@@ -43,10 +44,11 @@ PAPER_EXPERIMENTS: tuple[Experiment, ...] = (
     Experiment("svm_fingerprints", "SVM + Fingerprints", "svm", "fingerprints", "sklearn"),
     Experiment("knn_fingerprints", "KNN + Fingerprints", "knn", "fingerprints", "sklearn"),
     Experiment("svm_descriptors", "SVM + Molecular Descriptors", "svm", "descriptors", "sklearn"),
+    Experiment("xgboost_chemberta_embeddings", "XGBoost + ChemBERTa Embeddings", "xgboost", "chemberta_embeddings", "xgboost"),
 )
 
 
-def paper_25() -> list[Experiment]:
+def paper_26() -> list[Experiment]:
     return list(PAPER_EXPERIMENTS)
 
 
