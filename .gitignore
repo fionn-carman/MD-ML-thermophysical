@@ -5,7 +5,10 @@ __pycache__/
 *.tar.gz
 
 # Model weight artifacts are too large for git; regenerate with the training scripts
+# or fetch the fitted weights from the Zenodo deposit (see README)
 results/**/models/
+ML/weights/
 *.joblib
 *.pt
+*.tar.xz
 .pytest_cache/
