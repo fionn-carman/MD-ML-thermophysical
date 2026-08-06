@@ -31,6 +31,8 @@ from .torch_models import fit_regressor, predict
 
 
 def graph_parameters(model: str, trials: int, seed: int) -> list[dict[str, object]]:
+    # `heads` is consumed only by the GAT; the MPNN constructor ignores it, though the
+    # sampled value still appears in the recorded selections.
     rng = np.random.default_rng(seed)
     return [{"hidden": int(rng.choice([16, 32, 64, 128])), "layers": int(rng.choice([1, 2, 3, 4, 5])), "heads": int(rng.choice([1, 2, 4])), "dropout": float(rng.choice([0.0, 0.1, 0.2, 0.3])), "learning_rate": float(10 ** rng.uniform(-4, -2)), "batch_size": int(rng.choice([8, 16, 32])), "optimizer": str(rng.choice(["adam", "rmsprop"]))} for _ in range(trials)]
 
