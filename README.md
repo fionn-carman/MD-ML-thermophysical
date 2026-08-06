@@ -14,8 +14,8 @@ MD/               the molecular-dynamics case study
 
 | Path | Contents |
 |---|---|
-| `ML/data/dataset.csv` | The benchmark dataset: one row per molecule (835), with name, type, canonical SMILES, density / dynamic viscosity / thermal conductivity at 40 and 100 °C, the viscosity label provenance, and `fold`, the locked cross-validation fold that holds the molecule out for testing. |
-| `ML/data/dataset.report.json` | Machine-readable build report: label counts, viscosity source-method counts, value ranges, and the deduplication and unit-conversion policy. |
+| `ML/data/dataset.csv` | The benchmark dataset: one row per molecule (835), with name, type, canonical SMILES, density / dynamic viscosity / thermal conductivity at 40 and 100 °C, the per-label source method for every property, and `fold`, the locked cross-validation fold that holds the molecule out for testing. |
+| `ML/data/dataset.report.json` | Machine-readable build report: label counts, per-property source-method counts, value ranges, and the deduplication and unit-conversion policy. |
 | `ML/training/` | One `train_<model>.sh` per model–representation combination (26), the shared runner, and the benchmark source code. See `ML/training/README.md`. |
 | `ML/results/predictions_<property>.csv` | One file per property. Every molecule with a label: identity, fold, both experimental values, and the out-of-fold prediction of all 26 models at both temperatures. |
 | `ML/results/model_performance.csv` | Test RMSE, between-fold standard deviation and R² for each of the 26 models on each of the 6 targets, plus the overall rank used in the paper. |
