@@ -8,9 +8,7 @@ The package lives in two places: the git repository
 <https://github.com/fionn-carman/MD-ML-thermophysical> and its Zenodo deposit
 (DOI: [10.5281/zenodo.20326213](https://doi.org/10.5281/zenodo.20326213)). The two are
 identical except that the deposit additionally carries the fitted model weights in
-`ML/weights/`, which are too large for git and are ignored in the repository. Earlier
-versions of the Zenodo record archived the repository under its previous name,
-`hydrocarbon-thermophysical-ml`; the present layout supersedes them.
+`ML/weights/`, which are too large for git and are ignored in the repository.
 
 ```
 environment.yml   conda environment for everything below
