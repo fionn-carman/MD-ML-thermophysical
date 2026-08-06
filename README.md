@@ -1,7 +1,7 @@
 # MD-ML-thermophysical
 
-Reproducibility package for *Machine Learning and Molecular Dynamics for the
-Thermophysical Properties of Lubricant-Relevant Organic Liquids*
+Reproducibility package for *Benchmarking Machine Learning and Molecular Dynamics
+Methods for the Prediction of the Thermophysical Properties of Organic Liquids*
 (Ogbomo, Carman, Dini, Ewen).
 
 ```

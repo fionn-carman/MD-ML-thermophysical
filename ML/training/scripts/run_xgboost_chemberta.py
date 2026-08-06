@@ -1,4 +1,4 @@
-"""XGBoost on frozen ChemBERTa embeddings, full leakage-free protocol (new combination)."""
+"""XGBoost on frozen ChemBERTa embeddings under the shared nested cross-validation protocol."""
 import os, sys, json, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from pathlib import Path

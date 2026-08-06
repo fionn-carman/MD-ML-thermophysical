@@ -1,8 +1,7 @@
-"""Run the 25 manuscript Table S5 comparisons with shared folds.
+"""Run the manuscript Table S5 tabular comparisons with shared folds.
 
-This is intentionally a new runner: historical scripts used different, test-tuned splits and
-absolute file paths.  It preserves the reported model/representation pairs while applying the
-rebuttal's locked-fold protocol.
+All model/representation pairs are trained and evaluated under the same locked-fold
+nested cross-validation protocol.
 """
 from __future__ import annotations
 

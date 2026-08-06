@@ -123,7 +123,7 @@ def main() -> None:
     write_frame(predictions, output / "predictions.csv")
     write_frame(metrics, output / "metrics.csv")
     write_frame(pd.DataFrame(selections), output / "selected_parameters.csv")
-    write_json({"experiment": experiment.__dict__, "checkpoint": MODEL_ID, "local_files_only": True, "all_encoder_weights_unfrozen": True, "note": "The original submission's ChemBERTa scripts were not retained, so this fine-tuning runner was reimplemented for the revision; it produced the chemberta_smiles results reported in the revised manuscript. The chemberta_embeddings results come from the frozen-embedding runner (scripts/run_chemberta_frozen.py), not from this script." , "hardware": hardware_manifest()}, output / "run_manifest.json")
+    write_json({"experiment": experiment.__dict__, "checkpoint": MODEL_ID, "local_files_only": True, "all_encoder_weights_unfrozen": True, "note": "This runner fine-tunes the full encoder and produces the chemberta_smiles results; the chemberta_embeddings results come from the frozen-embedding runner (scripts/run_chemberta_frozen.py)." , "hardware": hardware_manifest()}, output / "run_manifest.json")
 
 
 if __name__ == "__main__":

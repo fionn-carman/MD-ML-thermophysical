@@ -1,8 +1,7 @@
-"""The 26 model/representation pairs benchmarked in the revised manuscript (Table S5).
+"""The 26 model/representation pairs reported in Table S5.
 
 The identifiers deliberately match the manuscript rather than forming a convenient Cartesian
-product.  They are the experiment contract for the rebuttal rerun: the 25 pairs of the
-original submission plus XGBoost on frozen ChemBERTa embeddings, added in revision.
+product.  They are the experiment contract for the benchmark.
 """
 from __future__ import annotations
 

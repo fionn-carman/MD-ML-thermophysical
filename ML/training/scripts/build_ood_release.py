@@ -16,7 +16,7 @@ Five files, each backing specific figures or tables in the manuscript and SI:
   degradation_bins.csv    binned RMSE against signal percentile, all four signals
   family_holdout.csv      leave-one-family-out RMSE and its size-matched reference
 
-Columns from the interval/coverage calibration explored during the revision are dropped:
+Columns from the exploratory interval/coverage calibration are dropped:
 that analysis is not part of the paper.
 """
 from __future__ import annotations
